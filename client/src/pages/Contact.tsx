@@ -3,8 +3,36 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
 
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const contactMutation = useMutation({
+    mutationFn: async (data: { name: string; email: string; message: string }) => {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error("Failed to send message");
+      return response.json();
+    },
+    onSuccess: () => {
+      setName("");
+      setEmail("");
+      setMessage("");
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    contactMutation.mutate({ name, email, message });
+  };
+
   return (
     <PageTransition className="flex flex-col justify-center h-full">
       <div className="max-w-5xl mx-auto w-full px-4 pb-24 md:pb-0">
@@ -48,23 +76,56 @@ export default function Contact() {
             <div className="absolute -top-1 -right-1 w-4 h-4 border-t border-r border-primary"></div>
             <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b border-l border-primary"></div>
             
-            <form className="space-y-6">
+            {contactMutation.isSuccess && (
+              <div className="mb-4 p-4 bg-primary/20 border border-primary text-primary text-sm font-mono">
+                TRANSMISSION SUCCESSFUL
+              </div>
+            )}
+            
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-xs font-mono uppercase text-primary/80">Name</label>
-                  <Input className="bg-background/50 border-white/10 focus:border-primary rounded-none h-12" placeholder="ID" />
+                  <Input 
+                    data-testid="input-name"
+                    className="bg-background/50 border-white/10 focus:border-primary rounded-none h-12" 
+                    placeholder="ID" 
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-mono uppercase text-primary/80">Email</label>
-                  <Input className="bg-background/50 border-white/10 focus:border-primary rounded-none h-12" placeholder="@" type="email" />
+                  <Input 
+                    data-testid="input-email"
+                    className="bg-background/50 border-white/10 focus:border-primary rounded-none h-12" 
+                    placeholder="@" 
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-mono uppercase text-primary/80">Message</label>
-                <Textarea className="bg-background/50 border-white/10 focus:border-primary min-h-[150px] rounded-none resize-none p-4" placeholder="Transmitting data..." />
+                <Textarea 
+                  data-testid="input-message"
+                  className="bg-background/50 border-white/10 focus:border-primary min-h-[150px] rounded-none resize-none p-4" 
+                  placeholder="Transmitting data..."
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  required
+                />
               </div>
-              <Button className="w-full bg-primary text-background hover:bg-white hover:text-black font-bold tracking-widest h-12 rounded-none text-lg transition-all">
-                INITIATE TRANSMISSION
+              <Button 
+                data-testid="button-submit"
+                type="submit"
+                className="w-full bg-primary text-background hover:bg-white hover:text-black font-bold tracking-widest h-12 rounded-none text-lg transition-all"
+                disabled={contactMutation.isPending}
+              >
+                {contactMutation.isPending ? "TRANSMITTING..." : "INITIATE TRANSMISSION"}
               </Button>
             </form>
           </div>

@@ -1,7 +1,18 @@
 import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
+import type { Artwork } from "@shared/schema";
 
 export default function Art() {
+  const { data: artworks, isLoading } = useQuery({
+    queryKey: ["artworks"],
+    queryFn: async () => {
+      const response = await fetch("/api/artworks");
+      if (!response.ok) throw new Error("Failed to fetch artworks");
+      return response.json() as Promise<Artwork[]>;
+    },
+  });
+
   return (
     <PageTransition className="flex flex-col justify-center h-full">
       <div className="max-w-7xl mx-auto w-full px-4 pb-24 md:pb-0">
@@ -12,27 +23,46 @@ export default function Art() {
           </h1>
         </div>
         
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 md:h-[65vh] md:overflow-y-auto md:pr-4 custom-scrollbar pb-12">
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => (
-            <motion.div 
-              key={item}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="bg-card/20 backdrop-blur-md border border-white/5 rounded-sm overflow-hidden hover:border-primary/50 transition-all break-inside-avoid group relative"
-            >
-              <div className={`w-full bg-gradient-to-b from-white/5 to-transparent ${item % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'} flex items-center justify-center group-hover:scale-105 transition-transform duration-700`}>
-                <span className="text-white/20 font-heading text-4xl font-bold group-hover:text-primary/50 transition-colors">{item}</span>
-              </div>
-              
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                <h4 className="font-heading text-lg text-white">Artwork Title</h4>
-                <p className="font-mono text-xs text-primary">Digital Media</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="flex items-center justify-center h-[40vh]">
+            <span className="font-mono text-primary animate-pulse">LOADING...</span>
+          </div>
+        ) : (
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 md:h-[65vh] md:overflow-y-auto md:pr-4 custom-scrollbar pb-12">
+            {artworks?.map((artwork, index) => (
+              <motion.div 
+                key={artwork.id}
+                data-testid={`card-artwork-${artwork.id}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="bg-card/20 backdrop-blur-md border border-white/5 rounded-sm overflow-hidden hover:border-primary/50 transition-all break-inside-avoid group relative"
+              >
+                <div className={`w-full bg-gradient-to-b from-white/5 to-transparent ${index % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'} flex items-center justify-center group-hover:scale-105 transition-transform duration-700`}>
+                  <span className="text-white/20 font-heading text-4xl font-bold group-hover:text-primary/50 transition-colors">
+                    {index + 1}
+                  </span>
+                </div>
+                
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                  <h4 
+                    className="font-heading text-lg text-white"
+                    data-testid={`text-artwork-title-${artwork.id}`}
+                  >
+                    {artwork.title}
+                  </h4>
+                  <p className="font-mono text-xs text-primary">{artwork.medium}</p>
+                  {artwork.description && (
+                    <p className="text-xs text-muted-foreground mt-2 line-clamp-2">
+                      {artwork.description}
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
       </div>
     </PageTransition>
   );

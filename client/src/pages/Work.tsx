@@ -1,7 +1,18 @@
 import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
+import type { Project } from "@shared/schema";
 
 export default function Work() {
+  const { data: projects, isLoading } = useQuery({
+    queryKey: ["projects"],
+    queryFn: async () => {
+      const response = await fetch("/api/projects");
+      if (!response.ok) throw new Error("Failed to fetch projects");
+      return response.json() as Promise<Project[]>;
+    },
+  });
+
   return (
     <PageTransition className="flex flex-col justify-center h-full">
       <div className="max-w-6xl mx-auto w-full px-4 pb-24 md:pb-0">
@@ -12,31 +23,59 @@ export default function Work() {
           </h1>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 md:h-[60vh] md:overflow-y-auto md:pr-4 custom-scrollbar pb-12">
-          {[1, 2, 3, 4, 5, 6].map((item) => (
-            <motion.div 
-              key={item}
-              whileHover={{ scale: 1.02, backgroundColor: "hsl(var(--card) / 0.8)" }}
-              className="bg-card/40 backdrop-blur-sm border border-white/10 aspect-video rounded-sm p-6 hover:border-primary/50 transition-all group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[200px]"
-            >
-              {/* Glitch overlay on hover */}
-              <div className="absolute inset-0 bg-primary/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-              
-              <div className="relative z-10">
-                <span className="font-mono text-xs text-primary/70 mb-2 block">CASE STUDY 0{item}</span>
-                <h3 className="font-heading text-xl md:text-2xl text-white mb-1">Project Nexus</h3>
-                <p className="text-muted-foreground font-sans text-sm">Analytics & Strategy Implementation</p>
-              </div>
-              
-              {/* Decor corner */}
-              <div className="absolute top-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 0H20V20" stroke="currentColor" className="text-primary"/>
-                 </svg>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="flex items-center justify-center h-[40vh]">
+            <span className="font-mono text-primary animate-pulse">LOADING...</span>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 md:h-[60vh] md:overflow-y-auto md:pr-4 custom-scrollbar pb-12">
+            {projects?.map((project, index) => (
+              <motion.div 
+                key={project.id}
+                data-testid={`card-project-${project.id}`}
+                whileHover={{ scale: 1.02, backgroundColor: "hsl(var(--card) / 0.8)" }}
+                className="bg-card/40 backdrop-blur-sm border border-white/10 aspect-video rounded-sm p-6 hover:border-primary/50 transition-all group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[200px]"
+              >
+                {/* Glitch overlay on hover */}
+                <div className="absolute inset-0 bg-primary/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                
+                <div className="relative z-10">
+                  <span className="font-mono text-xs text-primary/70 mb-2 block">
+                    {project.category.toUpperCase()}
+                  </span>
+                  <h3 
+                    className="font-heading text-xl md:text-2xl text-white mb-1"
+                    data-testid={`text-project-title-${project.id}`}
+                  >
+                    {project.title}
+                  </h3>
+                  <p className="text-muted-foreground font-sans text-sm line-clamp-2">
+                    {project.description}
+                  </p>
+                  {project.tags && project.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {project.tags.map((tag, i) => (
+                        <span 
+                          key={i} 
+                          className="text-xs font-mono text-primary/60 border border-primary/20 px-2 py-1 rounded-sm"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                
+                {/* Decor corner */}
+                <div className="absolute top-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0 0H20V20" stroke="currentColor" className="text-primary"/>
+                   </svg>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
       </div>
     </PageTransition>
   );
