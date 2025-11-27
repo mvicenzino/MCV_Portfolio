@@ -21,7 +21,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <Nav />
 
       {/* Main Content Area - The "Viewport" */}
-      <main className="relative z-10 w-full h-full flex items-center justify-center pt-4 pb-20 md:p-12 lg:p-20">
+      <main className="relative z-10 w-full h-full flex items-center justify-center pt-28 pb-24 md:p-12 lg:p-20">
         <div className="w-full h-full max-w-7xl relative perspective-1000">
            {children}
         </div>
