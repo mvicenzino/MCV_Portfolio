@@ -22,8 +22,7 @@ const Nav = () => {
           {links.map((link) => {
             const isActive = location === link.href;
             return (
-              <Link key={link.name} href={link.href}>
-                <a className="group flex items-center justify-end space-x-4 cursor-pointer">
+              <Link key={link.name} href={link.href} className="group flex items-center justify-end space-x-4 cursor-pointer">
                   <div className={`flex flex-col items-end transition-all duration-300 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 group-hover:opacity-50 group-hover:translate-x-2'}`}>
                      <span className="text-[10px] font-mono text-primary tracking-widest">{link.id}</span>
                      <span className="text-sm font-heading font-bold text-white tracking-widest">{link.name}</span>
@@ -38,7 +37,6 @@ const Nav = () => {
                        />
                      )}
                   </div>
-                </a>
               </Link>
             )
           })}
@@ -58,11 +56,9 @@ const Nav = () => {
           {links.map((link) => {
             const isActive = location === link.href;
             return (
-              <Link key={link.name} href={link.href}>
-                <a className={`flex flex-col items-center space-y-1 cursor-pointer w-full ${isActive ? 'text-primary' : 'text-white/50'}`}>
+              <Link key={link.name} href={link.href} className={`flex flex-col items-center space-y-1 cursor-pointer w-full ${isActive ? 'text-primary' : 'text-white/50'}`}>
                   <span className="text-[10px] font-heading font-bold tracking-widest">{link.name}</span>
                   <div className={`w-1 h-1 rounded-full transition-all duration-300 ${isActive ? 'bg-primary shadow-[0_0_8px_rgba(6,182,212,0.8)]' : 'bg-transparent'}`}></div>
-                </a>
               </Link>
             )
           })}

@@ -37,15 +37,13 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="fixed top-6 left-6 z-50 mix-blend-difference"
           >
-            <Link href="/">
-              <a className="group cursor-pointer block">
+            <Link href="/" className="group cursor-pointer block">
                 <h2 className="font-heading text-sm md:text-lg font-bold text-white tracking-widest leading-none group-hover:text-primary transition-colors">
                   MICHAEL VICENZINO
                 </h2>
                 <span className="font-mono text-[10px] text-primary/70 tracking-widest block mt-1 group-hover:text-primary transition-colors">
                   SYS.V.2.0 // ONLINE
                 </span>
-              </a>
             </Link>
           </motion.div>
         )}
