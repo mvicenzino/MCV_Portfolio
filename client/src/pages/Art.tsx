@@ -1,34 +1,39 @@
-import Nav from "@/components/Nav";
+import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
 
 export default function Art() {
   return (
-    <main className="bg-background min-h-screen w-full text-foreground pt-24 px-6">
-      <Nav />
-      <div className="max-w-5xl mx-auto">
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="font-heading text-4xl md:text-6xl font-bold mb-8 text-primary"
-        >
-          ART & CREATIVITY
-        </motion.h1>
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-          {[1, 2, 3, 4, 5, 6].map((item) => (
+    <PageTransition className="flex flex-col justify-center h-full">
+      <div className="max-w-7xl mx-auto w-full">
+        <div className="flex items-baseline gap-4 mb-12 border-b border-white/10 pb-4">
+          <span className="font-mono text-primary text-xl">02.</span>
+          <h1 className="font-heading text-4xl md:text-6xl font-bold text-white">
+            ART & CREATIVITY
+          </h1>
+        </div>
+        
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 h-[65vh] overflow-y-auto pr-4 custom-scrollbar">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => (
             <motion.div 
               key={item}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: item * 0.1 }}
-              className="bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-colors break-inside-avoid"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="bg-card/20 backdrop-blur-md border border-white/5 rounded-sm overflow-hidden hover:border-primary/50 transition-all break-inside-avoid group relative"
             >
-              <div className={`w-full bg-muted/20 ${item % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'} flex items-center justify-center`}>
-                <span className="text-muted-foreground font-heading text-xs">ARTWORK {item}</span>
+              <div className={`w-full bg-gradient-to-b from-white/5 to-transparent ${item % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'} flex items-center justify-center group-hover:scale-105 transition-transform duration-700`}>
+                <span className="text-white/20 font-heading text-4xl font-bold group-hover:text-primary/50 transition-colors">{item}</span>
+              </div>
+              
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                <h4 className="font-heading text-lg text-white">Artwork Title</h4>
+                <p className="font-mono text-xs text-primary">Digital Media</p>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-    </main>
+    </PageTransition>
   );
 }

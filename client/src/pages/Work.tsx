@@ -1,36 +1,43 @@
-import Nav from "@/components/Nav";
+import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
 
 export default function Work() {
   return (
-    <main className="bg-background min-h-screen w-full text-foreground pt-24 px-6">
-      <Nav />
-      <div className="max-w-5xl mx-auto">
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="font-heading text-4xl md:text-6xl font-bold mb-8 text-primary"
-        >
-          SELECTED WORK
-        </motion.h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {[1, 2, 3, 4].map((item) => (
+    <PageTransition className="flex flex-col justify-center h-full">
+      <div className="max-w-6xl mx-auto w-full">
+        <div className="flex items-baseline gap-4 mb-12 border-b border-white/10 pb-4">
+          <span className="font-mono text-primary text-xl">01.</span>
+          <h1 className="font-heading text-4xl md:text-6xl font-bold text-white">
+            SELECTED WORK
+          </h1>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 h-[60vh] overflow-y-auto pr-4 custom-scrollbar">
+          {[1, 2, 3, 4, 5, 6].map((item) => (
             <motion.div 
               key={item}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: item * 0.1 }}
-              className="bg-card border border-border aspect-video rounded-lg p-6 hover:border-primary/50 transition-colors group cursor-pointer relative overflow-hidden"
+              whileHover={{ scale: 1.02, backgroundColor: "hsl(var(--card) / 0.8)" }}
+              className="bg-card/40 backdrop-blur-sm border border-white/10 aspect-video rounded-sm p-6 hover:border-primary/50 transition-all group cursor-pointer relative overflow-hidden flex flex-col justify-end"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              <div className="relative z-10 h-full flex flex-col justify-end">
-                <h3 className="font-heading text-xl">Project {item}</h3>
-                <p className="text-muted-foreground font-sans text-sm mt-2">Analytics & Strategy</p>
+              {/* Glitch overlay on hover */}
+              <div className="absolute inset-0 bg-primary/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+              
+              <div className="relative z-10">
+                <span className="font-mono text-xs text-primary/70 mb-2 block">CASE STUDY 0{item}</span>
+                <h3 className="font-heading text-2xl text-white mb-1">Project Nexus</h3>
+                <p className="text-muted-foreground font-sans text-sm">Analytics & Strategy Implementation</p>
+              </div>
+              
+              {/* Decor corner */}
+              <div className="absolute top-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 0H20V20" stroke="currentColor" className="text-primary"/>
+                 </svg>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-    </main>
+    </PageTransition>
   );
 }

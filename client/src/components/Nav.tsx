@@ -1,88 +1,49 @@
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
-import { useState } from "react";
 
 const Nav = () => {
-  const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
 
   const links = [
-    { name: "WORK", href: "/work" },
-    { name: "ART", href: "/art" },
-    { name: "CV", href: "/cv" },
-    { name: "CONTACT", href: "/contact" },
+    { name: "HOME", href: "/", id: "00" },
+    { name: "WORK", href: "/work", id: "01" },
+    { name: "ART", href: "/art", id: "02" },
+    { name: "CV", href: "/cv", id: "03" },
+    { name: "CONTACT", href: "/contact", id: "04" },
   ];
-
-  const NavLink = ({ href, children, mobile = false }: { href: string, children: React.ReactNode, mobile?: boolean }) => {
-      const isActive = location === href;
-      
-      return (
-          <Link href={href}>
-            <a 
-              className={`
-                ${mobile ? 'text-2xl py-4 font-bold' : 'text-sm'}
-                font-sans tracking-[0.2em] 
-                ${isActive ? 'text-primary' : 'text-white/80'} 
-                hover:text-primary transition-colors relative group
-                block
-                cursor-pointer
-              `}
-              onClick={() => mobile && setIsOpen(false)}
-            >
-                {children}
-                {!mobile && (
-                    <span className={`absolute -bottom-1 left-0 h-[1px] bg-primary transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
-                )}
-            </a>
-          </Link>
-      )
-  }
 
   return (
     <motion.nav 
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 py-6 md:px-12 mix-blend-difference"
+      className="fixed right-0 top-0 bottom-0 z-50 flex flex-col justify-center items-end pr-6 md:pr-12 pointer-events-none"
     >
-      <Link href="/">
-        <a className="text-white font-heading font-bold text-xl tracking-widest hover:text-primary transition-colors cursor-pointer">
-          MV
-        </a>
-      </Link>
-
-      {/* Desktop Menu */}
-      <div className="hidden md:flex items-center space-x-8">
-        {links.map((link) => (
-          <NavLink key={link.name} href={link.href}>
-            {link.name}
-          </NavLink>
-        ))}
-      </div>
-
-      {/* Mobile Menu */}
-      <div className="md:hidden">
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="text-white hover:text-primary">
-                    <Menu className="h-6 w-6" />
-                </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="bg-black/95 border-l border-white/10 w-[300px] sm:w-[400px]">
-                <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-                <div className="flex flex-col items-center justify-center h-full space-y-8">
-                    {links.map((link) => (
-                        <NavLink key={link.name} href={link.href} mobile>
-                            {link.name}
-                        </NavLink>
-                    ))}
+      <div className="flex flex-col space-y-6 pointer-events-auto">
+        {links.map((link) => {
+          const isActive = location === link.href;
+          return (
+            <Link key={link.name} href={link.href}>
+              <a className="group flex items-center justify-end space-x-4 cursor-pointer">
+                <div className={`flex flex-col items-end transition-all duration-300 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 group-hover:opacity-50 group-hover:translate-x-2'}`}>
+                   <span className="text-[10px] font-mono text-primary tracking-widest">{link.id}</span>
+                   <span className="text-sm font-heading font-bold text-white tracking-widest">{link.name}</span>
                 </div>
-            </SheetContent>
-        </Sheet>
+                
+                <div className={`relative w-1.5 h-1.5 transition-all duration-300 ${isActive ? 'bg-primary scale-150 shadow-[0_0_10px_rgba(6,182,212,0.8)]' : 'bg-white/20 group-hover:bg-white/50'}`}>
+                   {isActive && (
+                     <motion.div 
+                       layoutId="activeNav"
+                       className="absolute inset-0 bg-primary blur-[2px]"
+                       transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                     />
+                   )}
+                </div>
+              </a>
+            </Link>
+          )
+        })}
       </div>
+      
+      {/* Decorative Line */}
+      <div className="absolute right-[27px] md:right-[51px] top-1/2 -translate-y-1/2 w-[1px] h-[40vh] bg-white/10 -z-10"></div>
     </motion.nav>
   );
 };
