@@ -7,7 +7,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const [location] = useLocation();
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-background text-foreground selection:bg-primary selection:text-background font-sans">
+    <div className="relative w-full h-[100dvh] overflow-hidden bg-background text-foreground selection:bg-primary selection:text-background font-sans">
       {/* Persistent Background Layer */}
       <div className="fixed inset-0 z-0">
         <Hero />
@@ -21,17 +21,17 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <Nav />
 
       {/* Main Content Area - The "Viewport" */}
-      <main className="relative z-10 w-full h-full flex items-center justify-center p-4 md:p-12 lg:p-20">
+      <main className="relative z-10 w-full h-full flex items-center justify-center pt-4 pb-20 md:p-12 lg:p-20">
         <div className="w-full h-full max-w-7xl relative perspective-1000">
            {children}
         </div>
       </main>
 
       {/* Decor elements */}
-      <div className="fixed top-6 left-6 z-50 font-mono text-xs text-primary/50 tracking-widest pointer-events-none mix-blend-difference">
+      <div className="fixed top-6 left-6 z-50 font-mono text-[10px] md:text-xs text-primary/50 tracking-widest pointer-events-none mix-blend-difference hidden md:block">
         SYS.V.2.0 // ONLINE
       </div>
-      <div className="fixed bottom-6 right-6 z-50 font-mono text-xs text-primary/50 tracking-widest pointer-events-none mix-blend-difference">
+      <div className="fixed bottom-24 md:bottom-6 right-6 z-50 font-mono text-[10px] md:text-xs text-primary/50 tracking-widest pointer-events-none mix-blend-difference hidden md:block">
         {location.toUpperCase()} SECTOR
       </div>
     </div>

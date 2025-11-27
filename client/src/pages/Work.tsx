@@ -4,27 +4,27 @@ import { motion } from "framer-motion";
 export default function Work() {
   return (
     <PageTransition className="flex flex-col justify-center h-full">
-      <div className="max-w-6xl mx-auto w-full">
-        <div className="flex items-baseline gap-4 mb-12 border-b border-white/10 pb-4">
+      <div className="max-w-6xl mx-auto w-full px-4 pb-24 md:pb-0">
+        <div className="flex items-baseline gap-4 mb-8 md:mb-12 border-b border-white/10 pb-4">
           <span className="font-mono text-primary text-xl">01.</span>
-          <h1 className="font-heading text-4xl md:text-6xl font-bold text-white">
+          <h1 className="font-heading text-3xl md:text-6xl font-bold text-white">
             SELECTED WORK
           </h1>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 h-[60vh] overflow-y-auto pr-4 custom-scrollbar">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 md:h-[60vh] md:overflow-y-auto md:pr-4 custom-scrollbar pb-12">
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <motion.div 
               key={item}
               whileHover={{ scale: 1.02, backgroundColor: "hsl(var(--card) / 0.8)" }}
-              className="bg-card/40 backdrop-blur-sm border border-white/10 aspect-video rounded-sm p-6 hover:border-primary/50 transition-all group cursor-pointer relative overflow-hidden flex flex-col justify-end"
+              className="bg-card/40 backdrop-blur-sm border border-white/10 aspect-video rounded-sm p-6 hover:border-primary/50 transition-all group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[200px]"
             >
               {/* Glitch overlay on hover */}
               <div className="absolute inset-0 bg-primary/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
               
               <div className="relative z-10">
                 <span className="font-mono text-xs text-primary/70 mb-2 block">CASE STUDY 0{item}</span>
-                <h3 className="font-heading text-2xl text-white mb-1">Project Nexus</h3>
+                <h3 className="font-heading text-xl md:text-2xl text-white mb-1">Project Nexus</h3>
                 <p className="text-muted-foreground font-sans text-sm">Analytics & Strategy Implementation</p>
               </div>
               

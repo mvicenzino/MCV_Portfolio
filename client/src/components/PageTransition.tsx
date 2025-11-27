@@ -25,7 +25,7 @@ const variants = {
     scale: 0.95,
     transition: {
       duration: 0.4,
-      ease: "easeIn"
+      ease: "easeIn" as const
     }
   }
 };

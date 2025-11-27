@@ -4,15 +4,15 @@ import { motion } from "framer-motion";
 export default function Art() {
   return (
     <PageTransition className="flex flex-col justify-center h-full">
-      <div className="max-w-7xl mx-auto w-full">
-        <div className="flex items-baseline gap-4 mb-12 border-b border-white/10 pb-4">
+      <div className="max-w-7xl mx-auto w-full px-4 pb-24 md:pb-0">
+        <div className="flex items-baseline gap-4 mb-8 md:mb-12 border-b border-white/10 pb-4">
           <span className="font-mono text-primary text-xl">02.</span>
-          <h1 className="font-heading text-4xl md:text-6xl font-bold text-white">
+          <h1 className="font-heading text-3xl md:text-6xl font-bold text-white">
             ART & CREATIVITY
           </h1>
         </div>
         
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 h-[65vh] overflow-y-auto pr-4 custom-scrollbar">
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 md:h-[65vh] md:overflow-y-auto md:pr-4 custom-scrollbar pb-12">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => (
             <motion.div 
               key={item}

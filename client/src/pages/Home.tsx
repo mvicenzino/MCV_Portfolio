@@ -11,10 +11,10 @@ export default function Home() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="overflow-hidden"
         >
-          <h1 className="font-heading text-5xl md:text-7xl lg:text-9xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/50 mb-2 mix-blend-difference">
+          <h1 className="font-heading text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/50 mb-2 mix-blend-difference leading-tight">
             MICHAEL
           </h1>
-          <h1 className="font-heading text-5xl md:text-7xl lg:text-9xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/50 mix-blend-difference">
+          <h1 className="font-heading text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/50 mix-blend-difference leading-tight">
             VICENZINO
           </h1>
         </motion.div>
