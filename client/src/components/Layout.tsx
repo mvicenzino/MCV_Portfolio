@@ -28,9 +28,31 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       </main>
 
       {/* Decor elements */}
-      <div className="fixed top-6 left-6 z-50 font-mono text-[10px] md:text-xs text-primary/50 tracking-widest pointer-events-none mix-blend-difference hidden md:block">
-        SYS.V.2.0 // ONLINE
-      </div>
+      <AnimatePresence>
+        {location !== "/" && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="fixed top-6 left-6 z-50 mix-blend-difference"
+          >
+            <h2 className="font-heading text-sm md:text-lg font-bold text-white tracking-widest leading-none">
+              MICHAEL VICENZINO
+            </h2>
+            <span className="font-mono text-[10px] text-primary/70 tracking-widest block mt-1">
+              SYS.V.2.0 // ONLINE
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {location === "/" && (
+        <div className="fixed top-6 left-6 z-50 font-mono text-[10px] md:text-xs text-primary/50 tracking-widest pointer-events-none mix-blend-difference hidden md:block">
+          SYS.V.2.0 // ONLINE
+        </div>
+      )}
+      
       <div className="fixed bottom-24 md:bottom-6 right-6 z-50 font-mono text-[10px] md:text-xs text-primary/50 tracking-widest pointer-events-none mix-blend-difference hidden md:block">
         {location.toUpperCase()} SECTOR
       </div>

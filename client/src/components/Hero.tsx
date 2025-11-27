@@ -142,26 +142,7 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-20 text-center px-4 max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <h1 className="font-heading text-4xl md:text-6xl lg:text-8xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/70 mb-6">
-            MICHAEL VICENZINO
-          </h1>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-        >
-          <div className="h-[1px] w-24 bg-primary mx-auto mb-6"></div>
-          <p className="font-sans text-sm md:text-lg tracking-[0.2em] text-primary/90 uppercase font-medium">
-            Advanced Analytics & Customer Experience Leader
-          </p>
-        </motion.div>
+        
       </div>
     </section>
   );
