@@ -28,7 +28,7 @@ export default function CV() {
             <span className="font-mono text-primary animate-pulse">LOADING...</span>
           </div>
         ) : (
-          <div className="md:h-[60vh] md:overflow-y-auto md:pr-6 custom-scrollbar relative pb-12">
+          <div className="relative pb-12">
             {/* Timeline Line */}
             <div className="absolute left-2 top-0 bottom-0 w-[1px] bg-white/10"></div>
 
@@ -37,10 +37,10 @@ export default function CV() {
                 <motion.div 
                   key={entry.id}
                   data-testid={`card-cv-entry-${entry.id}`}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
+                  initial={{ opacity: 0, x: -50, filter: "blur(5px)" }}
+                  whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
                   className="relative group"
                 >
                   {/* Timeline Dot */}

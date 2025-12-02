@@ -28,11 +28,15 @@ export default function Work() {
             <span className="font-mono text-primary animate-pulse">LOADING...</span>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 md:h-[60vh] md:overflow-y-auto md:pr-4 custom-scrollbar pb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 pb-12">
             {projects?.map((project, index) => (
               <motion.div 
                 key={project.id}
                 data-testid={`card-project-${project.id}`}
+                initial={{ opacity: 0, y: 50, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ scale: 1.02, backgroundColor: "hsl(var(--card) / 0.8)" }}
                 className="bg-card/40 backdrop-blur-sm border border-white/10 aspect-video rounded-sm p-6 hover:border-primary/50 transition-all group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[200px]"
               >

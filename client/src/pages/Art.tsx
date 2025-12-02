@@ -28,15 +28,15 @@ export default function Art() {
             <span className="font-mono text-primary animate-pulse">LOADING...</span>
           </div>
         ) : (
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 md:h-[65vh] md:overflow-y-auto md:pr-4 custom-scrollbar pb-12">
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 pb-12">
             {artworks?.map((artwork, index) => (
               <motion.div 
                 key={artwork.id}
                 data-testid={`card-artwork-${artwork.id}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                initial={{ opacity: 0, y: 40, scale: 0.9, rotateX: 10 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="bg-card/20 backdrop-blur-md border border-white/5 rounded-sm overflow-hidden hover:border-primary/50 transition-all break-inside-avoid group relative"
               >
                 <div className={`w-full bg-gradient-to-b from-white/5 to-transparent ${index % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'} flex items-center justify-center group-hover:scale-105 transition-transform duration-700`}>
