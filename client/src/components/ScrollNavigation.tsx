@@ -1,5 +1,6 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef, useCallback, useState } from "react";
 import { useLocation } from "wouter";
+import { motion, AnimatePresence } from "framer-motion";
 
 const sections = [
   { id: "home", path: "/" },
@@ -19,6 +20,8 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
   const isScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const accumulatedDeltaRef = useRef(0);
+  const atEdgeCountRef = useRef(0);
+  const [showMoreIndicator, setShowMoreIndicator] = useState(false);
 
   const smoothScrollTo = useCallback((element: HTMLElement) => {
     isScrollingRef.current = true;
@@ -53,19 +56,13 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
         scrollTimeoutRef.current = setTimeout(() => {
           isScrollingRef.current = false;
           accumulatedDeltaRef.current = 0;
+          atEdgeCountRef.current = 0;
         }, 100);
       }
     };
 
     requestAnimationFrame(animateScroll);
   }, []);
-
-  const scrollToSection = useCallback((sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      smoothScrollTo(element);
-    }
-  }, [smoothScrollTo]);
 
   useEffect(() => {
     const section = sections.find(s => s.path === location);
@@ -81,7 +78,34 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
         }
       }
     }
+    atEdgeCountRef.current = 0;
+    setShowMoreIndicator(false);
   }, [location, smoothScrollTo]);
+
+  useEffect(() => {
+    const checkScrollable = () => {
+      const currentIndex = sections.findIndex(s => s.path === location);
+      if (currentIndex === -1) return;
+
+      const currentElement = document.getElementById(sections[currentIndex].id);
+      if (!currentElement) return;
+
+      const scrollableContent = currentElement.querySelector('[data-scrollable="true"]');
+      if (scrollableContent) {
+        const scrollContent = scrollableContent as HTMLElement;
+        const hasMoreContent = scrollContent.scrollHeight > scrollContent.clientHeight;
+        const isAtBottom = scrollContent.scrollTop >= scrollContent.scrollHeight - scrollContent.clientHeight - 10;
+        setShowMoreIndicator(hasMoreContent && !isAtBottom);
+      } else {
+        setShowMoreIndicator(false);
+      }
+    };
+
+    checkScrollable();
+    
+    const interval = setInterval(checkScrollable, 500);
+    return () => clearInterval(interval);
+  }, [location]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -121,6 +145,7 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
     if (!container) return;
 
     const scrollThreshold = 150;
+    const edgeScrollsRequired = 3;
 
     const handleWheel = (e: WheelEvent) => {
       if (isScrollingRef.current) {
@@ -146,15 +171,28 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
         
         const scrollingDown = e.deltaY > 0;
         const scrollingUp = e.deltaY < 0;
-        
+
         if (scrollingDown && !isAtBottom) {
           accumulatedDeltaRef.current = 0;
+          atEdgeCountRef.current = 0;
+          setShowMoreIndicator(true);
           return;
         }
         
         if (scrollingUp && !isAtTop) {
           accumulatedDeltaRef.current = 0;
+          atEdgeCountRef.current = 0;
           return;
+        }
+
+        if ((scrollingDown && isAtBottom) || (scrollingUp && isAtTop)) {
+          atEdgeCountRef.current++;
+          setShowMoreIndicator(false);
+          
+          if (atEdgeCountRef.current < edgeScrollsRequired) {
+            e.preventDefault();
+            return;
+          }
         }
       }
 
@@ -171,11 +209,41 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
         }
         
         accumulatedDeltaRef.current = 0;
+        atEdgeCountRef.current = 0;
       }
     };
 
+    const handleInnerScroll = () => {
+      const currentIndex = sections.findIndex(s => s.path === location);
+      if (currentIndex === -1) return;
+
+      const currentElement = document.getElementById(sections[currentIndex].id);
+      if (!currentElement) return;
+
+      const scrollableContent = currentElement.querySelector('[data-scrollable="true"]');
+      if (scrollableContent) {
+        const scrollContent = scrollableContent as HTMLElement;
+        const isAtBottom = scrollContent.scrollTop >= scrollContent.scrollHeight - scrollContent.clientHeight - 10;
+        setShowMoreIndicator(!isAtBottom && scrollContent.scrollHeight > scrollContent.clientHeight);
+      }
+    };
+
+    const currentIndex = sections.findIndex(s => s.path === location);
+    const currentElement = currentIndex >= 0 ? document.getElementById(sections[currentIndex].id) : null;
+    const scrollableContent = currentElement?.querySelector('[data-scrollable="true"]');
+    
+    if (scrollableContent) {
+      scrollableContent.addEventListener("scroll", handleInnerScroll, { passive: true });
+    }
+
     container.addEventListener("wheel", handleWheel, { passive: false });
-    return () => container.removeEventListener("wheel", handleWheel);
+    
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+      if (scrollableContent) {
+        scrollableContent.removeEventListener("scroll", handleInnerScroll);
+      }
+    };
   }, [location, setLocation]);
 
   return (
@@ -184,6 +252,27 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
       className="h-full overflow-hidden"
     >
       {children}
+      
+      <AnimatePresence>
+        {showMoreIndicator && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            className="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2"
+          >
+            <span className="font-mono text-[10px] text-primary/70 tracking-widest">SCROLL FOR MORE</span>
+            <motion.div
+              animate={{ y: [0, 6, 0] }}
+              transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-primary/70">
+                <path d="M10 4v12M5 11l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
