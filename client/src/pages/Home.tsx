@@ -11,10 +11,10 @@ export default function Home() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="overflow-hidden"
         >
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/50 mb-2 mix-blend-difference leading-tight">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider text-white leading-none">
             MICHAEL
           </h1>
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/50 mix-blend-difference leading-tight">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 leading-none -mt-1">
             VICENZINO
           </h1>
         </motion.div>
@@ -23,11 +23,11 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.8 }}
-          className="mt-8 flex items-center gap-4"
+          className="mt-6 flex items-center gap-4"
         >
           <div className="h-[1px] w-12 bg-primary"></div>
-          <p className="font-sans text-sm md:text-lg tracking-[0.2em] text-primary/90 uppercase font-medium">
-            Advanced Analytics & Customer Experience Leader
+          <p className="font-sans text-sm md:text-base tracking-[0.15em] text-primary/90 uppercase font-medium">
+            AI & Data Strategy Leader
           </p>
         </motion.div>
         
@@ -35,11 +35,10 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-4 max-w-md text-muted-foreground"
+          className="mt-4 max-w-lg text-muted-foreground"
         >
-          <p className="leading-relaxed">
-            Bridging the gap between artificial intelligence and human intuition. 
-            Crafting data-driven strategies that resonate.
+          <p className="leading-relaxed text-sm md:text-base">
+            Transforming complex data into strategic business outcomes. I leverage AI and advanced analytics to drive decision-making and deliver measurable results across enterprise organizations.
           </p>
         </motion.div>
       </div>
