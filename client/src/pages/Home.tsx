@@ -124,7 +124,9 @@ export default function Home() {
               className="mt-6 max-w-lg text-muted-foreground"
             >
               <p className="leading-relaxed text-base md:text-lg">
-                Blending analytical precision with creative vision. I leverage AI and advanced analytics to drive strategic decisions, while exploring the intersection of technology and art through both AI-generated and hand-drawn works.
+                Blending analytical precision with creative vision.
+                <br /><br />
+                I leverage AI and advanced analytics to drive strategic decisions, while exploring the intersection of technology and art through both AI-generated and hand-drawn works.
               </p>
             </motion.div>
 
