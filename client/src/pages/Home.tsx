@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <PageTransition className="flex flex-col justify-center items-center md:items-start h-full">
+    <PageTransition className="flex flex-col justify-center items-center md:items-start h-full pt-16 md:pt-24">
       <div className="relative z-20 px-4 max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
