@@ -3,6 +3,16 @@ import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import type { CvEntry } from "@shared/schema";
 
+const skills = [
+  { name: "Product Management", level: 95 },
+  { name: "Strategic Planning", level: 90 },
+  { name: "Cross-Functional Leadership", level: 92 },
+  { name: "Data Analytics & Visualization", level: 88 },
+  { name: "User Experience Design", level: 85 },
+  { name: "Agile Methodologies", level: 90 },
+  { name: "Generative AI", level: 80 },
+];
+
 export default function CV() {
   const { data: cvEntries, isLoading } = useQuery({
     queryKey: ["cvEntries"],
@@ -15,55 +25,107 @@ export default function CV() {
 
   return (
     <PageTransition className="flex flex-col pt-4 md:pt-8">
-      <div className="max-w-4xl mx-auto w-full px-4 pb-24">
+      <div className="max-w-5xl mx-auto w-full px-4 pb-24">
         <div className="flex items-baseline gap-4 mb-8 md:mb-12 border-b border-white/10 pb-4">
           <span className="font-mono text-primary text-xl">03.</span>
           <h1 className="font-heading text-3xl md:text-6xl font-bold text-white">
             CURRICULUM VITAE
           </h1>
         </div>
-        
-        {isLoading ? (
-          <div className="flex items-center justify-center h-[40vh]">
-            <span className="font-mono text-primary animate-pulse">LOADING...</span>
-          </div>
-        ) : (
-          <div className="relative pb-12">
-            {/* Timeline Line */}
-            <div className="absolute left-2 top-0 bottom-0 w-[1px] bg-white/10"></div>
 
-            <div className="space-y-12 md:space-y-16 pl-12">
-              {cvEntries?.map((entry, i) => (
+        {/* Professional Summary */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-12 md:mb-16"
+        >
+          <h2 className="text-xs font-mono text-primary mb-4 uppercase tracking-widest">Profile</h2>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
+            Customer-focused Product Manager delivering exceptional business value through strategic thinking, 
+            innovative design, and optimal customer experience. <span className="text-white">15+ years</span> of expertise 
+            in managing the full product lifecycle, leading cross-functional teams in planning, designing, building, 
+            and launching state-of-the-art <span className="text-white">web applications</span> and <span className="text-white">data products</span>.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-12 md:gap-16">
+          {/* Experience Column */}
+          <div className="md:col-span-2">
+            <h2 className="text-xs font-mono text-primary mb-8 uppercase tracking-widest">Experience</h2>
+            
+            {isLoading ? (
+              <div className="flex items-center justify-center h-[20vh]">
+                <span className="font-mono text-primary animate-pulse">LOADING...</span>
+              </div>
+            ) : (
+              <div className="relative">
+                {/* Timeline Line */}
+                <div className="absolute left-2 top-0 bottom-0 w-[1px] bg-white/10"></div>
+
+                <div className="space-y-12 pl-12">
+                  {cvEntries?.map((entry, i) => (
+                    <motion.div 
+                      key={entry.id}
+                      data-testid={`card-cv-entry-${entry.id}`}
+                      initial={{ opacity: 0, x: -50, filter: "blur(5px)" }}
+                      whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                      viewport={{ once: true, margin: "-50px" }}
+                      transition={{ duration: 0.6, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                      className="relative group"
+                    >
+                      {/* Timeline Dot */}
+                      <div className="absolute -left-[45px] top-2 w-3 h-3 rounded-full bg-background border border-primary group-hover:bg-primary transition-colors shadow-[0_0_10px_rgba(6,182,212,0.3)]"></div>
+                      
+                      <span className="text-xs font-mono text-primary mb-2 block tracking-widest">
+                        {entry.period}
+                      </span>
+                      <h3 
+                        className="text-xl md:text-2xl font-heading text-white mb-1 group-hover:text-primary transition-colors"
+                        data-testid={`text-cv-role-${entry.id}`}
+                      >
+                        {entry.role}
+                      </h3>
+                      <p className="text-base md:text-lg text-white/60 mb-3">{entry.company}</p>
+                      <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                        {entry.description}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Skills Column */}
+          <div>
+            <h2 className="text-xs font-mono text-primary mb-8 uppercase tracking-widest">Skills</h2>
+            <div className="space-y-6">
+              {skills.map((skill, i) => (
                 <motion.div 
-                  key={entry.id}
-                  data-testid={`card-cv-entry-${entry.id}`}
-                  initial={{ opacity: 0, x: -50, filter: "blur(5px)" }}
-                  whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.6, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative group"
+                  key={skill.name}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.1 }}
                 >
-                  {/* Timeline Dot */}
-                  <div className="absolute -left-[45px] top-2 w-3 h-3 rounded-full bg-background border border-primary group-hover:bg-primary transition-colors shadow-[0_0_10px_rgba(6,182,212,0.3)]"></div>
-                  
-                  <span className="text-xs font-mono text-primary mb-2 block tracking-widest">
-                    {entry.period}
-                  </span>
-                  <h3 
-                    className="text-2xl md:text-3xl font-heading text-white mb-1 group-hover:text-primary transition-colors"
-                    data-testid={`text-cv-role-${entry.id}`}
-                  >
-                    {entry.role}
-                  </h3>
-                  <p className="text-lg md:text-xl text-white/60 mb-4">{entry.company}</p>
-                  <p className="text-muted-foreground leading-relaxed max-w-2xl text-sm md:text-base">
-                    {entry.description}
-                  </p>
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-sm text-white/80">{skill.name}</span>
+                  </div>
+                  <div className="h-1 bg-white/10 rounded-full overflow-hidden">
+                    <motion.div 
+                      className="h-full bg-gradient-to-r from-primary to-cyan-300 rounded-full"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1, delay: i * 0.1 + 0.3, ease: "easeOut" }}
+                    />
+                  </div>
                 </motion.div>
               ))}
             </div>
           </div>
-        )}
+        </div>
       </div>
     </PageTransition>
   );
