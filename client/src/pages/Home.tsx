@@ -180,8 +180,8 @@ export default function Home() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-full py-16 sm:py-12 md:py-8 px-4 sm:px-6 md:px-12 lg:px-16 overflow-y-auto" data-scrollable="true">
-      <div className="relative z-20 w-full max-w-6xl mx-auto my-auto">
+    <div className="flex flex-col justify-center items-center min-h-full pt-24 pb-28 sm:py-12 md:py-8 px-4 sm:px-6 md:px-12 lg:px-16 overflow-y-auto" data-scrollable="true">
+      <div className="relative z-20 w-full max-w-6xl mx-auto">
         <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center">
           {/* Left side - Hero content */}
           <div className="w-full text-center lg:text-left">
