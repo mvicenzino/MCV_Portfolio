@@ -1,6 +1,71 @@
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
+import { useState, useEffect } from "react";
 const profileImage = "/attached_assets/58D72056-F24E-4C66-988B-6AF2B8EC546E_1_102_o_1764812960489.jpeg";
+
+function PixelImage({ src, alt }: { src: string; alt: string }) {
+  const [isAssembled, setIsAssembled] = useState(false);
+  const gridSize = 8;
+  const pixels = [];
+  
+  for (let row = 0; row < gridSize; row++) {
+    for (let col = 0; col < gridSize; col++) {
+      pixels.push({ row, col, id: `${row}-${col}` });
+    }
+  }
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsAssembled(true), 300);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="w-full h-full relative overflow-hidden rounded-sm">
+      <img 
+        src={src} 
+        alt={alt}
+        className={`w-full h-full object-cover transition-all duration-1000 ${isAssembled ? 'grayscale hover:grayscale-0' : 'opacity-0'}`}
+      />
+      <div className="absolute inset-0 grid grid-cols-8 grid-rows-8 pointer-events-none">
+        {pixels.map(({ row, col, id }, index) => {
+          const randomX = (Math.random() - 0.5) * 200;
+          const randomY = (Math.random() - 0.5) * 200;
+          const randomRotate = (Math.random() - 0.5) * 180;
+          const delay = (row + col) * 0.03 + Math.random() * 0.1;
+          
+          return (
+            <motion.div
+              key={id}
+              initial={{ 
+                opacity: 1, 
+                x: randomX, 
+                y: randomY, 
+                scale: 0.5,
+                rotate: randomRotate,
+              }}
+              animate={{ 
+                opacity: isAssembled ? 0 : 1, 
+                x: 0, 
+                y: 0, 
+                scale: 1,
+                rotate: 0,
+              }}
+              transition={{ 
+                duration: 0.8, 
+                delay: delay,
+                ease: [0.22, 1, 0.36, 1]
+              }}
+              className="bg-primary/80"
+              style={{
+                boxShadow: isAssembled ? 'none' : '0 0 8px rgba(6, 182, 212, 0.6)',
+              }}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 const sectionTiles = [
   { 
@@ -81,12 +146,8 @@ export default function Home() {
                   <div className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-primary" />
                   <div className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-primary" />
                   <div className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-primary" />
-                  {/* Image */}
-                  <img 
-                    src={profileImage} 
-                    alt="Michael Vicenzino"
-                    className="w-full h-full object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-500"
-                  />
+                  {/* Image with pixel assembly effect */}
+                  <PixelImage src={profileImage} alt="Michael Vicenzino" />
                 </div>
               </motion.div>
 
