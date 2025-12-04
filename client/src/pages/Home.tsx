@@ -3,6 +3,45 @@ import { useLocation } from "wouter";
 import { useState, useEffect } from "react";
 const profileImage = "/attached_assets/58D72056-F24E-4C66-988B-6AF2B8EC546E_1_102_o_1764812960489.jpeg";
 
+function TypewriterText({ text, delay = 0, speed = 30 }: { text: string; delay?: number; speed?: number }) {
+  const [displayedText, setDisplayedText] = useState("");
+  const [isComplete, setIsComplete] = useState(false);
+
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
+    let currentIndex = 0;
+    
+    const startTyping = () => {
+      const typeNextChar = () => {
+        if (currentIndex < text.length) {
+          setDisplayedText(text.slice(0, currentIndex + 1));
+          currentIndex++;
+          timeout = setTimeout(typeNextChar, speed + Math.random() * 20);
+        } else {
+          setIsComplete(true);
+        }
+      };
+      typeNextChar();
+    };
+
+    timeout = setTimeout(startTyping, delay);
+    return () => clearTimeout(timeout);
+  }, [text, delay, speed]);
+
+  return (
+    <span>
+      {displayedText}
+      {!isComplete && (
+        <motion.span
+          animate={{ opacity: [1, 0] }}
+          transition={{ duration: 0.5, repeat: Infinity }}
+          className="inline-block w-[2px] h-[1em] bg-primary ml-1 align-middle"
+        />
+      )}
+    </span>
+  );
+}
+
 function PixelImage({ src, alt }: { src: string; alt: string }) {
   const [isAssembled, setIsAssembled] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -195,18 +234,22 @@ export default function Home() {
               </p>
             </motion.div>
             
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-              className="mt-6 max-w-lg text-muted-foreground"
-            >
+            <div className="mt-6 max-w-lg text-muted-foreground">
               <p className="leading-relaxed text-base md:text-lg">
-                Blending analytical precision with creative vision.
-                <br /><br />
-                I leverage AI and advanced analytics to drive strategic decisions, while exploring the intersection of technology and art through both AI-generated and hand-drawn works.
+                <TypewriterText 
+                  text="Blending analytical precision with creative vision." 
+                  delay={1200} 
+                  speed={25}
+                />
               </p>
-            </motion.div>
+              <p className="leading-relaxed text-base md:text-lg mt-4">
+                <TypewriterText 
+                  text="I leverage AI and advanced analytics to drive strategic decisions, while exploring the intersection of technology and art through both AI-generated and hand-drawn works." 
+                  delay={3000} 
+                  speed={20}
+                />
+              </p>
+            </div>
 
             {/* Scroll indicator */}
             <motion.div
