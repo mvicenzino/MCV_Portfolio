@@ -5,64 +5,81 @@ const profileImage = "/attached_assets/58D72056-F24E-4C66-988B-6AF2B8EC546E_1_10
 
 function PixelImage({ src, alt }: { src: string; alt: string }) {
   const [isAssembled, setIsAssembled] = useState(false);
-  const gridSize = 8;
-  const pixels = [];
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const gridSize = 16;
   
+  const pixels = [];
   for (let row = 0; row < gridSize; row++) {
     for (let col = 0; col < gridSize; col++) {
-      pixels.push({ row, col, id: `${row}-${col}` });
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 80 + Math.random() * 120;
+      pixels.push({ 
+        row, 
+        col, 
+        id: `${row}-${col}`,
+        startX: Math.cos(angle) * distance,
+        startY: Math.sin(angle) * distance,
+        shade: Math.random() > 0.5 ? 'bg-white' : 'bg-gray-400',
+      });
     }
   }
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsAssembled(true), 300);
-    return () => clearTimeout(timer);
-  }, []);
+    if (imageLoaded) {
+      const timer = setTimeout(() => setIsAssembled(true), 100);
+      return () => clearTimeout(timer);
+    }
+  }, [imageLoaded]);
 
   return (
     <div className="w-full h-full relative overflow-hidden rounded-sm">
       <img 
         src={src} 
         alt={alt}
-        className={`w-full h-full object-cover transition-all duration-1000 ${isAssembled ? 'grayscale hover:grayscale-0' : 'opacity-0'}`}
+        onLoad={() => setImageLoaded(true)}
+        className={`w-full h-full object-cover transition-all duration-700 ${isAssembled ? 'opacity-100 grayscale hover:grayscale-0' : 'opacity-0'}`}
       />
-      <div className="absolute inset-0 grid grid-cols-8 grid-rows-8 pointer-events-none">
-        {pixels.map(({ row, col, id }, index) => {
-          const randomX = (Math.random() - 0.5) * 200;
-          const randomY = (Math.random() - 0.5) * 200;
-          const randomRotate = (Math.random() - 0.5) * 180;
-          const delay = (row + col) * 0.03 + Math.random() * 0.1;
-          
-          return (
-            <motion.div
-              key={id}
-              initial={{ 
-                opacity: 1, 
-                x: randomX, 
-                y: randomY, 
-                scale: 0.5,
-                rotate: randomRotate,
-              }}
-              animate={{ 
-                opacity: isAssembled ? 0 : 1, 
-                x: 0, 
-                y: 0, 
-                scale: 1,
-                rotate: 0,
-              }}
-              transition={{ 
-                duration: 0.8, 
-                delay: delay,
-                ease: [0.22, 1, 0.36, 1]
-              }}
-              className="bg-primary/80"
-              style={{
-                boxShadow: isAssembled ? 'none' : '0 0 8px rgba(6, 182, 212, 0.6)',
-              }}
-            />
-          );
-        })}
-      </div>
+      {imageLoaded && (
+        <div 
+          className="absolute inset-0 pointer-events-none"
+          style={{ 
+            display: 'grid',
+            gridTemplateColumns: `repeat(${gridSize}, 1fr)`,
+            gridTemplateRows: `repeat(${gridSize}, 1fr)`,
+          }}
+        >
+          {pixels.map(({ row, col, id, startX, startY, shade }) => {
+            const centerDistance = Math.sqrt(Math.pow(row - gridSize/2, 2) + Math.pow(col - gridSize/2, 2));
+            const delay = centerDistance * 0.02;
+            
+            return (
+              <motion.div
+                key={id}
+                initial={{ 
+                  opacity: 0.9, 
+                  x: startX, 
+                  y: startY, 
+                  scale: 0.3,
+                }}
+                animate={{ 
+                  opacity: isAssembled ? 0 : 0.9, 
+                  x: 0, 
+                  y: 0, 
+                  scale: 1,
+                }}
+                transition={{ 
+                  type: "spring",
+                  stiffness: 60,
+                  damping: 12,
+                  mass: 0.8,
+                  delay: delay,
+                }}
+                className={`${shade} rounded-[1px]`}
+              />
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
