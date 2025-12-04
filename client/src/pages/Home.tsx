@@ -69,10 +69,10 @@ function PixelImage({ src, alt }: { src: string; alt: string }) {
                 }}
                 transition={{ 
                   type: "spring",
-                  stiffness: 60,
-                  damping: 12,
-                  mass: 0.8,
-                  delay: delay,
+                  stiffness: 30,
+                  damping: 15,
+                  mass: 1.2,
+                  delay: delay * 1.5,
                 }}
                 className={`${shade} rounded-[1px]`}
               />
