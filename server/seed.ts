@@ -37,83 +37,115 @@ const seedProjects = [
 const seedArtworks = [
   {
     title: "Central Park Companions",
-    description: "A serene scene of two dogs enjoying a peaceful afternoon in Central Park.",
-    medium: "AI Generated Digital Art",
-    imageUrl: "/attached_assets/IMG_1698_1764812186481.jpeg",
+    medium: "AI-Generated Art",
+    description: "A heartwarming scene capturing the unspoken bond between childhood innocence and loyal companionship. Set against the iconic Bethesda Fountain in Central Park, this piece explores the timeless connection between humans and their four-legged friends through a blend of photorealism and digital artistry.",
+    imageUrl: "/attached_assets/ADE0C4A7-7B9E-45A6-A687-FD7C50886300_1_201_a_1764811009201.jpeg",
     order: 1,
   },
   {
-    title: "Urban Reflections",
-    description: "A contemplative study of city life through abstract forms and light.",
-    medium: "AI Generated Digital Art",
+    title: "Ancient Whispers",
+    medium: "AI-Generated Art",
+    description: "Nature's patient artistry frozen in time. This sculptural study celebrates the raw beauty of organic forms—twisted grain, weathered bark, and the elegant chaos of roots reaching toward light. A meditation on resilience and the art that emerges from centuries of wind, water, and time.",
+    imageUrl: "/attached_assets/7846A70D-A930-4722-9AB4-1C80645A8A4F_1_102_o_1764811025834.jpeg",
     order: 2,
   },
   {
-    title: "Nature's Algorithm",
-    description: "Exploring the mathematical patterns found in natural formations.",
-    medium: "AI Generated Digital Art",
+    title: "Urban Edge",
+    medium: "Digital Illustration",
+    description: "Rebellion meets refined technique in this striking cyberpunk portrait. Bold ink splatters and dynamic brushwork frame a character who embodies urban grit and defiant energy. The juxtaposition of warm golden tones against dark shadows creates a visual tension that pulls you into the narrative.",
+    imageUrl: "/attached_assets/912236E8-E4C1-4DD6-ACD9-173EEE6F4B1F_1_105_c_1764811034439.jpeg",
     order: 3,
+  },
+  {
+    title: "Flatiron in the Rain",
+    medium: "Digital Watercolor",
+    description: "New York's architectural icon reimagined through the dreamy lens of watercolor. Rain-slicked streets mirror the city lights as a solitary figure navigates the urban symphony. This piece captures the poetic melancholy of Manhattan—where millions of stories unfold beneath a single umbrella.",
+    imageUrl: "/attached_assets/0910B0FE-EAAD-4F9D-B8AE-492D9EA8C417_1_102_o_1764811042664.jpeg",
+    order: 4,
+  },
+  {
+    title: "Dragon Eclipse",
+    medium: "AI-Generated Art",
+    description: "An ouroboros reimagined as a celestial guardian, this mythical dragon frames a breathtaking sunset over jagged peaks. The piece explores themes of eternity, protection, and the cyclical nature of existence—where endings become beginnings against an infinite horizon.",
+    imageUrl: "/attached_assets/EBA23DE3-66D2-4A52-BF50-F865B271ABF6_1_102_o_1764811055962.jpeg",
+    order: 5,
+  },
+  {
+    title: "Prismatic Flight",
+    medium: "AI-Generated Art",
+    description: "Light becomes liquid color as a hummingbird hovers in suspended animation. This piece captures the impossible—a single frozen wingbeat refracting sunlight into a cascade of rainbow hues. A celebration of nature's smallest acrobat and the magic hidden in everyday moments.",
+    imageUrl: "/attached_assets/862AF0F5-E5B4-44F0-8D2D-40AC0083CB19_1_102_o_1764811167635.jpeg",
+    order: 6,
+  },
+  {
+    title: "Morning Dew",
+    medium: "AI-Generated Art",
+    description: "Delicate tulips emerge from darkness, adorned with crystalline droplets that catch the first light of dawn. Each petal tells a story of patience and renewal—a quiet reminder that beauty often reveals itself to those who pause to look closely.",
+    imageUrl: "/attached_assets/F6F2C760-DEF3-4B3C-8658-944295DBCD10_1_102_o_1764811190605.jpeg",
+    order: 7,
+  },
+  {
+    title: "Driftwood Heart",
+    medium: "AI-Generated Art",
+    description: "Love sculpted by the sea. This organic heart formation, shaped by countless tides and salt-kissed winds, rests on a twilight shore. The intertwined branches speak to the beautiful complexity of connection—how separate paths can weave together into something whole.",
+    imageUrl: "/attached_assets/9F9A6931-99D4-4DFE-AD56-F056D1FBD092_1_102_o_1764811204574.jpeg",
+    order: 8,
   },
 ];
 
 const seedCvEntries = [
   {
-    role: "Sr. Manager, Customer Experience Data & Analytics",
-    company: "Paramount",
-    period: "2021 - Present",
-    description: "Leading data strategy and analytics for customer experience initiatives across streaming platforms.",
-    order: 1,
+    role: "Sr. Manager, Customer Experience Analytics",
+    company: "Snowflake",
+    period: "2023 - Present",
+    description: "Leading a high-impact team of AI specialists, Data Scientists, and Data Analysts to transform customer support data into strategic insights. Driving enterprise-wide analytics initiatives that directly influence product development and elevate customer experience. Pioneering data-driven methodologies to identify patterns, predict trends, and deliver actionable recommendations that shape business outcomes.",
+    order: 0,
   },
   {
-    role: "Manager, Business Intelligence",
-    company: "NBCUniversal",
-    period: "2018 - 2021",
-    description: "Managed BI team delivering enterprise analytics solutions and executive dashboards.",
+    role: "Director, Product Management",
+    company: "SiriusXM",
+    period: "2014 - 2023",
+    description: "Led enterprise analytics platform serving 1,500+ users, driving data-driven decision making across business lines. Defined product vision and roadmaps aligned with corporate objectives. Managed high-performing team of data analysts and product owners delivering cross-divisional analytics dashboards. Built catalog of 250+ analytics dashboards, Data Dictionary with Talend APIs, Executive Insights platform with Google APIs, and Smart Search using Neo4j graph technology.",
     order: 2,
   },
   {
-    role: "Senior Data Analyst",
-    company: "Discovery Communications",
-    period: "2015 - 2018",
-    description: "Developed advanced analytics models and reporting frameworks for content performance.",
+    role: "Vice President, Client Technology",
+    company: "Credit Suisse",
+    period: "2007 - 2013",
+    description: "Delivered innovative document management solution used by 1,500+ investment bankers to improve productivity. Led migration strategy reducing total cost of ownership by 40% ($1.2M annual savings) through legacy system retirement. Managed global team of business analysts, designers and developers through major architectural transformations.",
     order: 3,
-  },
-  {
-    role: "MBA, Business Analytics",
-    company: "University of Maryland",
-    period: "2014 - 2016",
-    description: "Specialized in data science and business intelligence.",
-    order: 4,
-  },
-  {
-    role: "BS, Information Systems",
-    company: "University of Maryland",
-    period: "2006 - 2010",
-    description: "Foundation in computer science and information technology.",
-    order: 5,
   },
 ];
 
 export async function seedDatabase() {
   try {
-    const existingProjects = await db.select().from(projects);
+    console.log("Checking database for missing data...");
     
+    const existingProjects = await db.select().from(projects);
     if (existingProjects.length === 0) {
-      console.log("Seeding database with initial data...");
-      
       await db.insert(projects).values(seedProjects);
       console.log(`Seeded ${seedProjects.length} projects`);
-      
+    } else {
+      console.log(`Projects already seeded (${existingProjects.length} found)`);
+    }
+    
+    const existingArtworks = await db.select().from(artworks);
+    if (existingArtworks.length === 0) {
       await db.insert(artworks).values(seedArtworks);
       console.log(`Seeded ${seedArtworks.length} artworks`);
-      
+    } else {
+      console.log(`Artworks already seeded (${existingArtworks.length} found)`);
+    }
+    
+    const existingCvEntries = await db.select().from(cvEntries);
+    if (existingCvEntries.length === 0) {
       await db.insert(cvEntries).values(seedCvEntries);
       console.log(`Seeded ${seedCvEntries.length} CV entries`);
-      
-      console.log("Database seeding complete!");
     } else {
-      console.log("Database already has data, skipping seed.");
+      console.log(`CV entries already seeded (${existingCvEntries.length} found)`);
     }
+    
+    console.log("Database check complete!");
   } catch (error) {
     console.error("Error seeding database:", error);
   }
