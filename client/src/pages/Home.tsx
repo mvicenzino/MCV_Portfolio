@@ -1,45 +1,179 @@
 import { motion } from "framer-motion";
+import { useLocation } from "wouter";
+
+const sectionTiles = [
+  { 
+    id: "01", 
+    name: "WORK", 
+    path: "/work", 
+    description: "Strategic projects & products",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+      </svg>
+    )
+  },
+  { 
+    id: "02", 
+    name: "ART", 
+    path: "/art", 
+    description: "AI-generated & original works",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+    )
+  },
+  { 
+    id: "03", 
+    name: "CV", 
+    path: "/cv", 
+    description: "Experience & expertise",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 2v6h6"/>
+        <path d="M16 13H8M16 17H8M10 9H8"/>
+      </svg>
+    )
+  },
+  { 
+    id: "04", 
+    name: "CONTACT", 
+    path: "/contact", 
+    description: "Let's connect",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <path d="M22 6l-10 7L2 6"/>
+      </svg>
+    )
+  },
+];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col justify-center items-center md:items-start h-full pt-16 md:pt-24 px-4 md:px-8">
-      <div className="relative z-20 max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="overflow-hidden"
-        >
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider text-white leading-none">
-            MICHAEL
-          </h1>
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 leading-none -mt-1">
-            VICENZINO
-          </h1>
-        </motion.div>
+  const [, setLocation] = useLocation();
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="mt-6 flex items-center gap-4"
-        >
-          <div className="h-[1px] w-12 bg-primary"></div>
-          <p className="font-sans text-sm md:text-base tracking-[0.15em] text-primary/90 uppercase font-medium">
-            AI & Data Strategy Leader | Artist
-          </p>
-        </motion.div>
-        
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-4 max-w-lg text-muted-foreground"
-        >
-          <p className="leading-relaxed text-sm md:text-base">
-            Blending analytical precision with creative vision. I leverage AI and advanced analytics to drive strategic decisions, while exploring the intersection of technology and art through both AI-generated and hand-drawn works.
-          </p>
-        </motion.div>
+  return (
+    <div className="flex flex-col justify-center h-full pt-16 md:pt-20 px-6 md:px-12 lg:px-16">
+      <div className="relative z-20 w-full max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+          {/* Left side - Hero content */}
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="overflow-hidden"
+            >
+              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-wider text-white leading-none">
+                MICHAEL
+              </h1>
+              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 leading-none -mt-1">
+                VICENZINO
+              </h1>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="mt-6 flex items-center gap-4"
+            >
+              <div className="h-[1px] w-12 bg-primary"></div>
+              <p className="font-sans text-sm md:text-base tracking-[0.15em] text-primary/90 uppercase font-medium">
+                AI & Data Strategy Leader | Artist
+              </p>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
+              className="mt-6 max-w-lg text-muted-foreground"
+            >
+              <p className="leading-relaxed text-base md:text-lg">
+                Blending analytical precision with creative vision. I leverage AI and advanced analytics to drive strategic decisions, while exploring the intersection of technology and art through both AI-generated and hand-drawn works.
+              </p>
+            </motion.div>
+
+            {/* Scroll indicator */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.2, duration: 0.8 }}
+              className="mt-10 flex items-center gap-3"
+            >
+              <motion.div 
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                className="w-6 h-10 border border-primary/50 rounded-full flex justify-center pt-2"
+              >
+                <motion.div className="w-1 h-2 bg-primary rounded-full" />
+              </motion.div>
+              <span className="font-mono text-xs text-primary/60 tracking-widest">SCROLL TO EXPLORE</span>
+            </motion.div>
+          </div>
+
+          {/* Right side - Quick navigation tiles */}
+          <motion.div 
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
+            className="grid grid-cols-2 gap-4"
+          >
+            {sectionTiles.map((tile, index) => (
+              <motion.button
+                key={tile.id}
+                onClick={() => setLocation(tile.path)}
+                data-testid={`tile-${tile.name.toLowerCase()}`}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 + index * 0.1, duration: 0.5 }}
+                whileHover={{ scale: 1.03, borderColor: "rgba(6, 182, 212, 0.5)" }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative bg-card/30 backdrop-blur-sm border border-white/10 p-5 md:p-6 text-left transition-all hover:bg-card/50 aspect-square flex flex-col justify-between overflow-hidden"
+              >
+                {/* Background glow on hover */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                {/* Corner decorations */}
+                <div className="absolute top-0 right-0 w-6 h-6 border-t border-r border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                <div className="relative z-10">
+                  <span className="font-mono text-[10px] text-primary/60 tracking-widest">{tile.id}</span>
+                  <div className="mt-2 text-primary/70 group-hover:text-primary transition-colors">
+                    {tile.icon}
+                  </div>
+                </div>
+                
+                <div className="relative z-10">
+                  <h3 className="font-heading text-lg md:text-xl text-white group-hover:text-primary transition-colors tracking-wider">
+                    {tile.name}
+                  </h3>
+                  <p className="font-mono text-[10px] md:text-xs text-muted-foreground mt-1 tracking-wide">
+                    {tile.description}
+                  </p>
+                </div>
+
+                {/* Arrow indicator */}
+                <motion.div 
+                  className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+                  initial={{ x: -5 }}
+                  whileHover={{ x: 0 }}
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-primary">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </motion.div>
+              </motion.button>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </div>
   );
