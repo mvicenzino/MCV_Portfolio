@@ -1,4 +1,5 @@
 import { type Server } from "node:http";
+import nodePath from "node:path";
 
 import express, { type Express, type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
@@ -27,6 +28,9 @@ app.use(express.json({
   }
 }));
 app.use(express.urlencoded({ extended: false }));
+
+// Serve attached_assets folder for uploaded images
+app.use('/attached_assets', express.static(nodePath.resolve(process.cwd(), 'attached_assets')));
 
 app.use((req, res, next) => {
   const start = Date.now();
