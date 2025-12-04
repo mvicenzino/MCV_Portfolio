@@ -42,10 +42,11 @@ export default function CV() {
         >
           <h2 className="text-xs font-mono text-primary mb-4 uppercase tracking-widest">Profile</h2>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
-            Customer-focused Product Manager delivering exceptional business value through strategic thinking, 
-            innovative design, and optimal customer experience. <span className="text-white">15+ years</span> of expertise 
-            in managing the full product lifecycle, leading cross-functional teams in planning, designing, building, 
-            and launching state-of-the-art <span className="text-white">web applications</span> and <span className="text-white">data products</span>.
+            Bridging the gap between <span className="text-white">users and technology</span> through the power of 
+            <span className="text-white"> AI</span> and <span className="text-white">Data</span>. With <span className="text-white">15+ years</span> of 
+            experience, I transform complex data into strategic insights that drive executive decision-making and business growth. 
+            Passionate about leveraging cutting-edge analytics and artificial intelligence to unlock value, 
+            optimize customer experiences, and empower organizations to make smarter, faster decisions.
           </p>
         </motion.div>
 
