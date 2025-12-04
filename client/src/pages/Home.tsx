@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
+const profileImage = "/attached_assets/58D72056-F24E-4C66-988B-6AF2B8EC546E_1_102_o_1764812960489.jpeg";
 
 const sectionTiles = [
   { 
@@ -63,19 +64,46 @@ export default function Home() {
         <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
           {/* Left side - Hero content */}
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="overflow-hidden"
-            >
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-wider text-white leading-none">
-                MICHAEL
-              </h1>
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 leading-none -mt-1">
-                VICENZINO
-              </h1>
-            </motion.div>
+            {/* Profile image and name */}
+            <div className="flex items-center gap-6 mb-2">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="relative flex-shrink-0"
+              >
+                <div className="w-24 h-24 md:w-32 md:h-32 relative">
+                  {/* Outer glow */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-blue-500/20 rounded-sm blur-xl" />
+                  {/* Border frame */}
+                  <div className="absolute inset-0 border border-primary/50 rounded-sm" />
+                  <div className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-primary" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-primary" />
+                  <div className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-primary" />
+                  <div className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-primary" />
+                  {/* Image */}
+                  <img 
+                    src={profileImage} 
+                    alt="Michael Vicenzino"
+                    className="w-full h-full object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-500"
+                  />
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="overflow-hidden"
+              >
+                <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-wider text-white leading-none">
+                  MICHAEL
+                </h1>
+                <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 leading-none -mt-1">
+                  VICENZINO
+                </h1>
+              </motion.div>
+            </div>
 
             <motion.div
               initial={{ opacity: 0 }}
