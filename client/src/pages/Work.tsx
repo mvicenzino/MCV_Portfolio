@@ -122,21 +122,31 @@ export default function Work() {
                   </svg>
                 </button>
 
-                {/* Screenshot Placeholder */}
-                <div className="w-full aspect-video bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-sm mb-6 flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(6,182,212,0.03)_50%,transparent_75%)] bg-[length:20px_20px]"></div>
-                  <div className="text-center z-10">
-                    <div className="w-16 h-16 mx-auto mb-4 border border-primary/30 rounded-sm flex items-center justify-center">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-primary/50">
-                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-                        <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
-                        <path d="M21 15L16 10L11 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                        <path d="M14 18L10 14L3 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                      </svg>
-                    </div>
-                    <span className="font-mono text-xs text-primary/50 tracking-widest">PROJECT SCREENSHOT</span>
+                {/* Screenshot or Placeholder */}
+                {expandedProject.imageUrl ? (
+                  <div className="w-full aspect-video bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-sm mb-6 relative overflow-hidden">
+                    <img 
+                      src={expandedProject.imageUrl} 
+                      alt={expandedProject.title}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                </div>
+                ) : (
+                  <div className="w-full aspect-video bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-sm mb-6 flex items-center justify-center relative overflow-hidden">
+                    <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(6,182,212,0.03)_50%,transparent_75%)] bg-[length:20px_20px]"></div>
+                    <div className="text-center z-10">
+                      <div className="w-16 h-16 mx-auto mb-4 border border-primary/30 rounded-sm flex items-center justify-center">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-primary/50">
+                          <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+                          <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+                          <path d="M21 15L16 10L11 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                          <path d="M14 18L10 14L3 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                        </svg>
+                      </div>
+                      <span className="font-mono text-xs text-primary/50 tracking-widest">PROJECT SCREENSHOT</span>
+                    </div>
+                  </div>
+                )}
 
                 {/* Content */}
                 <motion.span layoutId={`category-${expandedId}`} className="font-mono text-xs text-primary mb-3 block tracking-widest">
