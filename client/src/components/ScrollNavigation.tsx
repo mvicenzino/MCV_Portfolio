@@ -137,10 +137,23 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
       const scrollableContent = currentElement.querySelector('[data-scrollable="true"]');
       if (scrollableContent) {
         const scrollContent = scrollableContent as HTMLElement;
-        const canScrollDown = scrollContent.scrollTop < scrollContent.scrollHeight - scrollContent.clientHeight - 10;
-        const canScrollUp = scrollContent.scrollTop > 10;
+        const scrollTop = scrollContent.scrollTop;
+        const scrollHeight = scrollContent.scrollHeight;
+        const clientHeight = scrollContent.clientHeight;
         
-        if ((e.deltaY > 0 && canScrollDown) || (e.deltaY < 0 && canScrollUp)) {
+        const isAtTop = scrollTop <= 5;
+        const isAtBottom = scrollTop >= scrollHeight - clientHeight - 5;
+        
+        const scrollingDown = e.deltaY > 0;
+        const scrollingUp = e.deltaY < 0;
+        
+        if (scrollingDown && !isAtBottom) {
+          accumulatedDeltaRef.current = 0;
+          return;
+        }
+        
+        if (scrollingUp && !isAtTop) {
+          accumulatedDeltaRef.current = 0;
           return;
         }
       }

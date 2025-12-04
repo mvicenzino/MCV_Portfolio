@@ -114,7 +114,7 @@ export default function CV() {
                   </div>
                   <div className="h-1 bg-white/10 rounded-full overflow-hidden">
                     <motion.div 
-                      className="h-full bg-gradient-to-r from-primary to-cyan-300 rounded-full"
+                      className="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full"
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.level}%` }}
                       viewport={{ once: true }}
