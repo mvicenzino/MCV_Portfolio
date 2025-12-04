@@ -18,28 +18,70 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const accumulatedDeltaRef = useRef(0);
 
-  const scrollToSection = useCallback((sectionId: string, smooth = true) => {
-    const element = document.getElementById(sectionId);
-    if (element && containerRef.current) {
-      isScrollingRef.current = true;
-      element.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+  const smoothScrollTo = useCallback((element: HTMLElement) => {
+    isScrollingRef.current = true;
+    
+    const container = containerRef.current;
+    if (!container) return;
+
+    const targetTop = element.offsetTop;
+    const startTop = container.scrollTop;
+    const distance = targetTop - startTop;
+    const duration = 800;
+    let startTime: number | null = null;
+
+    const easeInOutCubic = (t: number): number => {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    };
+
+    const animateScroll = (currentTime: number) => {
+      if (startTime === null) startTime = currentTime;
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeProgress = easeInOutCubic(progress);
       
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current);
+      container.scrollTop = startTop + distance * easeProgress;
+
+      if (progress < 1) {
+        requestAnimationFrame(animateScroll);
+      } else {
+        if (scrollTimeoutRef.current) {
+          clearTimeout(scrollTimeoutRef.current);
+        }
+        scrollTimeoutRef.current = setTimeout(() => {
+          isScrollingRef.current = false;
+          accumulatedDeltaRef.current = 0;
+        }, 100);
       }
-      scrollTimeoutRef.current = setTimeout(() => {
-        isScrollingRef.current = false;
-      }, 1000);
-    }
+    };
+
+    requestAnimationFrame(animateScroll);
   }, []);
+
+  const scrollToSection = useCallback((sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      smoothScrollTo(element);
+    }
+  }, [smoothScrollTo]);
 
   useEffect(() => {
     const section = sections.find(s => s.path === location);
     if (section) {
-      scrollToSection(section.id, location !== "/");
+      const element = document.getElementById(section.id);
+      if (element && containerRef.current) {
+        const container = containerRef.current;
+        const elementTop = element.offsetTop;
+        const currentTop = container.scrollTop;
+        
+        if (Math.abs(elementTop - currentTop) > 50) {
+          smoothScrollTo(element);
+        }
+      }
     }
-  }, [location, scrollToSection]);
+  }, [location, smoothScrollTo]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -48,9 +90,7 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
     const handleScroll = () => {
       if (isScrollingRef.current) return;
 
-      const scrollTop = container.scrollTop;
       const viewportHeight = container.clientHeight;
-      
       let currentSection = sections[0];
       
       for (const section of sections) {
@@ -60,7 +100,7 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
           const containerRect = container.getBoundingClientRect();
           const relativeTop = rect.top - containerRect.top;
           
-          if (relativeTop <= viewportHeight * 0.5) {
+          if (relativeTop <= viewportHeight * 0.4) {
             currentSection = section;
           }
         }
@@ -80,12 +120,13 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
     const container = containerRef.current;
     if (!container) return;
 
-    let lastScrollTime = 0;
-    const scrollCooldown = 800;
+    const scrollThreshold = 150;
 
     const handleWheel = (e: WheelEvent) => {
-      const now = Date.now();
-      if (now - lastScrollTime < scrollCooldown) return;
+      if (isScrollingRef.current) {
+        e.preventDefault();
+        return;
+      }
 
       const currentIndex = sections.findIndex(s => s.path === location);
       if (currentIndex === -1) return;
@@ -93,34 +134,30 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
       const currentElement = document.getElementById(sections[currentIndex].id);
       if (!currentElement) return;
 
-      const rect = currentElement.getBoundingClientRect();
-      const containerRect = container.getBoundingClientRect();
-      
-      const isAtTop = Math.abs(rect.top - containerRect.top) < 10;
-      const isAtBottom = Math.abs(rect.bottom - containerRect.bottom) < 10;
-      
-      const scrollingDown = e.deltaY > 0;
-      const scrollingUp = e.deltaY < 0;
-
       const scrollableContent = currentElement.querySelector('[data-scrollable="true"]');
       if (scrollableContent) {
         const scrollContent = scrollableContent as HTMLElement;
         const canScrollDown = scrollContent.scrollTop < scrollContent.scrollHeight - scrollContent.clientHeight - 10;
         const canScrollUp = scrollContent.scrollTop > 10;
         
-        if ((scrollingDown && canScrollDown) || (scrollingUp && canScrollUp)) {
+        if ((e.deltaY > 0 && canScrollDown) || (e.deltaY < 0 && canScrollUp)) {
           return;
         }
       }
 
-      if (scrollingDown && currentIndex < sections.length - 1) {
-        e.preventDefault();
-        lastScrollTime = now;
-        setLocation(sections[currentIndex + 1].path);
-      } else if (scrollingUp && currentIndex > 0) {
-        e.preventDefault();
-        lastScrollTime = now;
-        setLocation(sections[currentIndex - 1].path);
+      e.preventDefault();
+      
+      accumulatedDeltaRef.current += e.deltaY;
+
+      if (Math.abs(accumulatedDeltaRef.current) >= scrollThreshold) {
+        const direction = accumulatedDeltaRef.current > 0 ? 1 : -1;
+        const nextIndex = currentIndex + direction;
+
+        if (nextIndex >= 0 && nextIndex < sections.length) {
+          setLocation(sections[nextIndex].path);
+        }
+        
+        accumulatedDeltaRef.current = 0;
       }
     };
 
@@ -131,8 +168,7 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
   return (
     <div 
       ref={containerRef}
-      className="h-full overflow-y-auto scroll-smooth snap-y snap-mandatory"
-      style={{ scrollBehavior: "smooth" }}
+      className="h-full overflow-hidden"
     >
       {children}
     </div>
