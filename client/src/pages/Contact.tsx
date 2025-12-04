@@ -62,7 +62,7 @@ export default function Contact() {
                 <h3 className="text-xs font-mono text-primary mb-4 uppercase tracking-widest">Connect</h3>
                 <div className="flex flex-wrap gap-4">
                   <a 
-                    href="https://linkedin.com/in/michaelvicenzino" 
+                    href="https://www.linkedin.com/in/mvicenzino/" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-xs md:text-sm uppercase tracking-widest hover:text-background hover:bg-primary transition-all border border-white/20 px-4 md:px-6 py-2 md:py-3 rounded-sm flex items-center gap-2"
