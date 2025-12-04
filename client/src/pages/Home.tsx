@@ -1,10 +1,9 @@
-import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <PageTransition className="flex flex-col justify-center items-center md:items-start h-full pt-16 md:pt-24">
-      <div className="relative z-20 px-4 max-w-5xl">
+    <div className="flex flex-col justify-center items-center md:items-start h-full pt-16 md:pt-24 px-4 md:px-8">
+      <div className="relative z-20 max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -42,6 +41,6 @@ export default function Home() {
           </p>
         </motion.div>
       </div>
-    </PageTransition>
+    </div>
   );
 }

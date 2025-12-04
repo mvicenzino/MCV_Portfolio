@@ -1,4 +1,3 @@
-import PageTransition from "@/components/PageTransition";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -27,8 +26,8 @@ export default function Art() {
   });
 
   return (
-    <PageTransition className="flex flex-col pt-4 md:pt-8">
-      <div className="max-w-7xl mx-auto w-full px-4 pb-24">
+    <div className="flex flex-col pt-20 md:pt-24 h-full overflow-y-auto" data-scrollable="true">
+      <div className="max-w-7xl mx-auto w-full px-4 md:px-8 pb-24">
         <div className="flex items-baseline gap-4 mb-6 md:mb-8 border-b border-white/10 pb-4">
           <span className="font-mono text-primary text-xl">02.</span>
           <h1 className="font-heading text-3xl md:text-6xl font-bold text-white">
@@ -208,6 +207,6 @@ export default function Art() {
           </>
         )}
       </AnimatePresence>
-    </PageTransition>
+    </div>
   );
 }

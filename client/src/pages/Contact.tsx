@@ -1,4 +1,3 @@
-import PageTransition from "@/components/PageTransition";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,8 +33,8 @@ export default function Contact() {
   };
 
   return (
-    <PageTransition className="flex flex-col pt-4 md:pt-8">
-      <div className="max-w-5xl mx-auto w-full px-4 pb-24">
+    <div className="flex flex-col pt-20 md:pt-24 h-full overflow-y-auto" data-scrollable="true">
+      <div className="max-w-5xl mx-auto w-full px-4 md:px-8 pb-24">
         <div className="flex items-baseline gap-4 mb-8 md:mb-12 border-b border-white/10 pb-4">
           <span className="font-mono text-primary text-xl">04.</span>
           <h1 className="font-heading text-3xl md:text-6xl font-bold text-white">
@@ -131,6 +130,6 @@ export default function Contact() {
           </div>
         </div>
       </div>
-    </PageTransition>
+    </div>
   );
 }
