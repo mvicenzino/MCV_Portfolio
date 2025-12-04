@@ -3,13 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import type { CvEntry } from "@shared/schema";
 
 const skills = [
+  { name: "AI & Machine Learning", level: 90 },
+  { name: "Application Development", level: 88 },
   { name: "Product Management", level: 95 },
   { name: "Strategic Planning", level: 90 },
   { name: "Cross-Functional Leadership", level: 92 },
   { name: "Data Analytics & Visualization", level: 88 },
   { name: "User Experience Design", level: 85 },
   { name: "Agile Methodologies", level: 90 },
-  { name: "Generative AI", level: 80 },
 ];
 
 export default function CV() {
