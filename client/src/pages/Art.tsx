@@ -26,7 +26,7 @@ export default function Art() {
   });
 
   return (
-    <div className="flex flex-col pt-16 sm:pt-20 md:pt-24 h-full overflow-y-auto pb-20 md:pb-8" data-scrollable="true">
+    <div className="flex flex-col pt-16 sm:pt-20 md:pt-24 flex-1 overflow-y-auto pb-24 md:pb-8" data-scrollable="true">
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 pb-24">
         <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-4 sm:mb-6 md:mb-8 border-b border-white/10 pb-3 sm:pb-4">
           <span className="font-mono text-primary text-base sm:text-xl">02.</span>

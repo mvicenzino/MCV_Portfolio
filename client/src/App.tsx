@@ -17,7 +17,7 @@ function Section({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <section 
       id={id} 
-      className="min-h-[100dvh] w-full snap-start snap-always relative flex flex-col"
+      className="min-h-[100dvh] h-[100dvh] w-full snap-start snap-always relative flex flex-col"
     >
       {children}
     </section>
