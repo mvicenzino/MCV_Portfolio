@@ -31,17 +31,20 @@ export default function Work() {
           <div className="flex items-center justify-center h-[40vh]">
             <span className="font-mono text-primary animate-pulse">LOADING...</span>
           </div>
+        ) : !projects || projects.length === 0 ? (
+          <div className="flex items-center justify-center h-[40vh]">
+            <span className="font-mono text-muted-foreground">No projects found</span>
+          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 pb-12">
-            {projects?.map((project, index) => (
+            {projects.map((project, index) => (
               <motion.div 
                 key={project.id}
                 layoutId={`project-${project.id}`}
                 data-testid={`card-project-${project.id}`}
-                initial={{ opacity: 0, y: 50, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setExpandedId(project.id)}
