@@ -27,7 +27,7 @@ export default function Home() {
         >
           <div className="h-[1px] w-12 bg-primary"></div>
           <p className="font-sans text-sm md:text-base tracking-[0.15em] text-primary/90 uppercase font-medium">
-            AI & Data Strategy Leader
+            AI & Data Strategy Leader | Artist
           </p>
         </motion.div>
         
@@ -38,7 +38,7 @@ export default function Home() {
           className="mt-4 max-w-lg text-muted-foreground"
         >
           <p className="leading-relaxed text-sm md:text-base">
-            Transforming complex data into strategic business outcomes. I leverage AI and advanced analytics to drive decision-making and deliver measurable results across enterprise organizations.
+            Blending analytical precision with creative vision. I leverage AI and advanced analytics to drive strategic decisions, while exploring the intersection of technology and art through both AI-generated and hand-drawn works.
           </p>
         </motion.div>
       </div>
