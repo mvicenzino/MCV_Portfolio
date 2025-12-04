@@ -18,11 +18,11 @@ export default function Work() {
   const expandedProject = projects?.find(p => p.id === expandedId);
 
   return (
-    <div className="flex flex-col pt-20 md:pt-24 h-full overflow-y-auto" data-scrollable="true">
-      <div className="max-w-6xl mx-auto w-full px-4 md:px-8 pb-24">
-        <div className="flex items-baseline gap-4 mb-8 md:mb-12 border-b border-white/10 pb-4">
-          <span className="font-mono text-primary text-xl">01.</span>
-          <h1 className="font-heading text-3xl md:text-6xl font-bold text-white">
+    <div className="flex flex-col pt-16 sm:pt-20 md:pt-24 h-full overflow-y-auto pb-20 md:pb-8" data-scrollable="true">
+      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-8 pb-24">
+        <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-6 sm:mb-8 md:mb-12 border-b border-white/10 pb-3 sm:pb-4">
+          <span className="font-mono text-primary text-base sm:text-xl">01.</span>
+          <h1 className="font-heading text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold text-white">
             SELECTED WORK
           </h1>
         </div>
@@ -32,7 +32,7 @@ export default function Work() {
             <span className="font-mono text-primary animate-pulse">LOADING...</span>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 pb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 pb-12">
             {projects?.map((project, index) => (
               <motion.div 
                 key={project.id}
@@ -43,36 +43,42 @@ export default function Work() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setExpandedId(project.id)}
-                className="bg-card/40 backdrop-blur-sm border border-white/10 aspect-video rounded-sm p-6 hover:border-primary/50 transition-colors group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[200px]"
+                className="bg-card/40 backdrop-blur-sm border border-white/10 aspect-video rounded-sm p-4 sm:p-5 md:p-6 hover:border-primary/50 active:border-primary/50 transition-colors group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[160px] sm:min-h-[180px] md:min-h-[200px] touch-manipulation"
               >
                 {/* Glitch overlay on hover */}
                 <div className="absolute inset-0 bg-primary/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                 
                 <div className="relative z-10">
-                  <motion.span layoutId={`category-${project.id}`} className="font-mono text-xs text-primary/70 mb-2 block">
+                  <motion.span layoutId={`category-${project.id}`} className="font-mono text-[10px] sm:text-xs text-primary/70 mb-1 sm:mb-2 block">
                     {project.category.toUpperCase()}
                   </motion.span>
                   <motion.h3 
                     layoutId={`title-${project.id}`}
-                    className="font-heading text-xl md:text-2xl text-white mb-1"
+                    className="font-heading text-lg sm:text-xl md:text-2xl text-white mb-1"
                     data-testid={`text-project-title-${project.id}`}
                   >
                     {project.title}
                   </motion.h3>
-                  <motion.p layoutId={`desc-${project.id}`} className="text-muted-foreground font-sans text-sm line-clamp-2">
+                  <motion.p layoutId={`desc-${project.id}`} className="text-muted-foreground font-sans text-xs sm:text-sm line-clamp-2">
                     {project.description}
                   </motion.p>
                   {project.tags && project.tags.length > 0 && (
-                    <motion.div layoutId={`tags-${project.id}`} className="flex flex-wrap gap-2 mt-3">
-                      {project.tags.map((tag, i) => (
+                    <motion.div layoutId={`tags-${project.id}`} className="flex flex-wrap gap-1.5 sm:gap-2 mt-2 sm:mt-3">
+                      {project.tags.slice(0, 3).map((tag, i) => (
                         <span 
                           key={i} 
-                          className="text-xs font-mono text-primary/60 border border-primary/20 px-2 py-1 rounded-sm"
+                          className="text-[10px] sm:text-xs font-mono text-primary/60 border border-primary/20 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-sm"
                         >
                           {tag}
                         </span>
                       ))}
+                      {project.tags.length > 3 && (
+                        <span className="text-[10px] sm:text-xs font-mono text-primary/40">
+                          +{project.tags.length - 3}
+                        </span>
+                      )}
                     </motion.div>
                   )}
                 </div>
@@ -104,22 +110,30 @@ export default function Work() {
             />
             
             {/* Expanded Card */}
-            <div className="fixed inset-0 z-[101] flex items-center justify-center p-4 md:p-8 pointer-events-none">
+            <div className="fixed inset-0 z-[101] flex items-end sm:items-center justify-center sm:p-4 md:p-8 pointer-events-none">
               <motion.div
                 layoutId={`project-${expandedId}`}
-                className="bg-card/95 backdrop-blur-xl border border-primary/30 rounded-sm p-6 md:p-8 w-full max-w-4xl max-h-[85vh] overflow-y-auto pointer-events-auto relative"
+                className="bg-card/95 backdrop-blur-xl border-t sm:border border-primary/30 sm:rounded-sm w-full sm:max-w-4xl h-[95vh] sm:h-auto sm:max-h-[85vh] pointer-events-auto relative flex flex-col"
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               >
-                {/* Close Button */}
-                <button
-                  onClick={() => setExpandedId(null)}
-                  className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center border border-white/20 hover:border-primary hover:bg-primary/10 transition-all rounded-sm group z-10"
-                  data-testid="button-close-project"
-                >
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="text-white group-hover:text-primary transition-colors">
-                    <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </button>
+                {/* Sticky Header with Close Button */}
+                <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-xl border-b border-white/10 sm:border-none px-4 sm:px-6 md:px-8 py-3 sm:py-0 sm:absolute sm:top-4 sm:right-4 sm:p-0 sm:bg-transparent sm:backdrop-blur-none flex items-center justify-between sm:block">
+                  <span className="font-mono text-[10px] text-primary/70 tracking-widest sm:hidden">
+                    {expandedProject.category.toUpperCase()}
+                  </span>
+                  <button
+                    onClick={() => setExpandedId(null)}
+                    className="w-10 h-10 sm:w-10 sm:h-10 flex items-center justify-center border border-white/20 hover:border-primary active:border-primary hover:bg-primary/10 active:bg-primary/10 transition-all rounded-sm group touch-manipulation bg-card/80 sm:bg-transparent"
+                    data-testid="button-close-project"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="text-white group-hover:text-primary group-active:text-primary transition-colors">
+                      <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                  </button>
+                </div>
+                
+                {/* Scrollable Content */}
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 pt-2 sm:pt-6">
 
                 {/* Screenshot or Placeholder */}
                 {expandedProject.imageUrl ? (
@@ -148,30 +162,30 @@ export default function Work() {
                 )}
 
                 {/* Content */}
-                <motion.span layoutId={`category-${expandedId}`} className="font-mono text-xs text-primary mb-3 block tracking-widest">
+                <motion.span layoutId={`category-${expandedId}`} className="font-mono text-[10px] sm:text-xs text-primary mb-2 sm:mb-3 block tracking-widest">
                   {expandedProject.category.toUpperCase()}
                 </motion.span>
                 
                 <motion.h3 
                   layoutId={`title-${expandedId}`}
-                  className="font-heading text-2xl md:text-4xl text-white mb-4"
+                  className="font-heading text-xl sm:text-2xl md:text-4xl text-white mb-3 sm:mb-4 pr-10"
                 >
                   {expandedProject.title}
                 </motion.h3>
                 
-                <motion.p layoutId={`desc-${expandedId}`} className="text-muted-foreground font-sans text-base md:text-lg leading-relaxed mb-6">
+                <motion.p layoutId={`desc-${expandedId}`} className="text-muted-foreground font-sans text-sm sm:text-base md:text-lg leading-relaxed mb-4 sm:mb-6">
                   {expandedProject.description}
                 </motion.p>
 
                 {/* Tech Stack */}
                 {expandedProject.tags && expandedProject.tags.length > 0 && (
-                  <div className="mb-6">
-                    <h4 className="font-mono text-xs text-primary/70 mb-3 uppercase tracking-widest">Tech Stack</h4>
-                    <motion.div layoutId={`tags-${expandedId}`} className="flex flex-wrap gap-3">
+                  <div className="mb-4 sm:mb-6">
+                    <h4 className="font-mono text-[10px] sm:text-xs text-primary/70 mb-2 sm:mb-3 uppercase tracking-widest">Tech Stack</h4>
+                    <motion.div layoutId={`tags-${expandedId}`} className="flex flex-wrap gap-2 sm:gap-3">
                       {expandedProject.tags.map((tag, i) => (
                         <span 
                           key={i} 
-                          className="text-sm font-mono text-white/80 border border-primary/30 bg-primary/5 px-4 py-2 rounded-sm"
+                          className="text-xs sm:text-sm font-mono text-white/80 border border-primary/30 bg-primary/5 px-2 sm:px-4 py-1 sm:py-2 rounded-sm"
                         >
                           {tag}
                         </span>
@@ -179,10 +193,11 @@ export default function Work() {
                     </motion.div>
                   </div>
                 )}
+                </div>
 
-                {/* Decorative Elements */}
-                <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-primary/50"></div>
-                <div className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-primary/50"></div>
+                {/* Decorative Elements - hidden on mobile */}
+                <div className="hidden sm:block absolute top-0 left-0 w-8 h-8 border-t border-l border-primary/50"></div>
+                <div className="hidden sm:block absolute bottom-0 right-0 w-8 h-8 border-b border-r border-primary/50"></div>
               </motion.div>
             </div>
           </>

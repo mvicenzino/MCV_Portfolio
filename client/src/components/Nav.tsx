@@ -50,15 +50,20 @@ const Nav = () => {
       <motion.nav 
         initial={{ y: 100 }}
         animate={{ y: 0 }}
-        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-t border-white/10 px-4 py-4 pb-6"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-t border-white/10 px-2 safe-area-pb"
+        style={{ paddingBottom: 'max(env(safe-area-inset-bottom), 12px)' }}
       >
-        <div className="flex justify-between items-center max-w-md mx-auto">
+        <div className="flex justify-around items-center max-w-lg mx-auto py-2">
           {links.map((link) => {
             const isActive = location === link.href;
             return (
-              <Link key={link.name} href={link.href} className={`flex flex-col items-center space-y-1 cursor-pointer w-full ${isActive ? 'text-primary' : 'text-white/50'}`}>
-                  <span className="text-[10px] font-heading font-bold tracking-widest">{link.name}</span>
-                  <div className={`w-1 h-1 rounded-full transition-all duration-300 ${isActive ? 'bg-primary shadow-[0_0_8px_rgba(6,182,212,0.8)]' : 'bg-transparent'}`}></div>
+              <Link 
+                key={link.name} 
+                href={link.href} 
+                className={`flex flex-col items-center justify-center py-2 px-3 min-w-[56px] min-h-[48px] cursor-pointer touch-manipulation transition-colors ${isActive ? 'text-primary' : 'text-white/50 active:text-white/80'}`}
+              >
+                  <span className="text-[9px] sm:text-[10px] font-heading font-bold tracking-widest whitespace-nowrap">{link.name}</span>
+                  <div className={`w-1.5 h-1.5 rounded-full transition-all duration-300 mt-1 ${isActive ? 'bg-primary shadow-[0_0_8px_rgba(6,182,212,0.8)]' : 'bg-transparent'}`}></div>
               </Link>
             )
           })}

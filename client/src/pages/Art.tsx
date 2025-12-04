@@ -26,27 +26,27 @@ export default function Art() {
   });
 
   return (
-    <div className="flex flex-col pt-20 md:pt-24 h-full overflow-y-auto" data-scrollable="true">
-      <div className="max-w-7xl mx-auto w-full px-4 md:px-8 pb-24">
-        <div className="flex items-baseline gap-4 mb-6 md:mb-8 border-b border-white/10 pb-4">
-          <span className="font-mono text-primary text-xl">02.</span>
-          <h1 className="font-heading text-3xl md:text-6xl font-bold text-white">
+    <div className="flex flex-col pt-16 sm:pt-20 md:pt-24 h-full overflow-y-auto pb-20 md:pb-8" data-scrollable="true">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 pb-24">
+        <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-4 sm:mb-6 md:mb-8 border-b border-white/10 pb-3 sm:pb-4">
+          <span className="font-mono text-primary text-base sm:text-xl">02.</span>
+          <h1 className="font-heading text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold text-white">
             ART & CREATIVITY
           </h1>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 mb-8 border-b border-white/10">
+        <div className="flex gap-0 mb-6 sm:mb-8 border-b border-white/10 overflow-x-auto">
           <button
             onClick={() => setActiveTab("ai")}
             data-testid="tab-ai-art"
-            className={`px-6 py-3 font-mono text-sm tracking-widest transition-all relative ${
+            className={`px-3 sm:px-6 py-2.5 sm:py-3 font-mono text-[10px] sm:text-sm tracking-widest transition-all relative whitespace-nowrap min-h-[44px] touch-manipulation ${
               activeTab === "ai" 
                 ? "text-primary" 
-                : "text-muted-foreground hover:text-white"
+                : "text-muted-foreground hover:text-white active:text-white"
             }`}
           >
-            AI GENERATED ART
+            AI GENERATED
             {activeTab === "ai" && (
               <motion.div 
                 layoutId="activeTab"
@@ -57,10 +57,10 @@ export default function Art() {
           <button
             onClick={() => setActiveTab("original")}
             data-testid="tab-original-art"
-            className={`px-6 py-3 font-mono text-sm tracking-widest transition-all relative ${
+            className={`px-3 sm:px-6 py-2.5 sm:py-3 font-mono text-[10px] sm:text-sm tracking-widest transition-all relative whitespace-nowrap min-h-[44px] touch-manipulation ${
               activeTab === "original" 
                 ? "text-primary" 
-                : "text-muted-foreground hover:text-white"
+                : "text-muted-foreground hover:text-white active:text-white"
             }`}
           >
             ORIGINAL ART
@@ -78,7 +78,7 @@ export default function Art() {
             <span className="font-mono text-primary animate-pulse">LOADING...</span>
           </div>
         ) : filteredArtworks && filteredArtworks.length > 0 ? (
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 pb-12">
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6 space-y-4 sm:space-y-6 pb-12">
             {filteredArtworks?.map((artwork, index) => (
               <motion.div 
                 key={artwork.id}
@@ -88,32 +88,33 @@ export default function Art() {
                 viewport={{ once: true, margin: "-30px" }}
                 transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => setExpandedId(artwork.id)}
-                className="bg-card/20 backdrop-blur-md border border-white/5 rounded-sm overflow-hidden hover:border-primary/50 transition-all break-inside-avoid group relative cursor-pointer"
+                className="bg-card/20 backdrop-blur-md border border-white/5 rounded-sm overflow-hidden hover:border-primary/50 active:border-primary/50 transition-all break-inside-avoid group relative cursor-pointer touch-manipulation"
               >
                 {artwork.imageUrl ? (
                   <img 
                     src={artwork.imageUrl} 
                     alt={artwork.title}
-                    className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-auto object-cover group-hover:scale-105 group-active:scale-105 transition-transform duration-700"
                   />
                 ) : (
-                  <div className={`w-full bg-gradient-to-b from-white/5 to-transparent ${index % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'} flex items-center justify-center group-hover:scale-105 transition-transform duration-700`}>
-                    <span className="text-white/20 font-heading text-4xl font-bold group-hover:text-primary/50 transition-colors">
+                  <div className={`w-full bg-gradient-to-b from-white/5 to-transparent ${index % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'} flex items-center justify-center group-hover:scale-105 group-active:scale-105 transition-transform duration-700`}>
+                    <span className="text-white/20 font-heading text-3xl sm:text-4xl font-bold group-hover:text-primary/50 group-active:text-primary/50 transition-colors">
                       {index + 1}
                     </span>
                   </div>
                 )}
                 
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                {/* Always visible info on mobile, hover reveal on desktop */}
+                <div className="sm:absolute sm:inset-0 bg-gradient-to-t from-background via-background/50 to-transparent sm:opacity-0 sm:group-hover:opacity-100 sm:group-active:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-6">
                   <h4 
-                    className="font-heading text-lg text-white"
+                    className="font-heading text-base sm:text-lg text-white"
                     data-testid={`text-artwork-title-${artwork.id}`}
                   >
                     {artwork.title}
                   </h4>
-                  <p className="font-mono text-xs text-primary">{artwork.medium}</p>
+                  <p className="font-mono text-[10px] sm:text-xs text-primary">{artwork.medium}</p>
                   {artwork.description && (
-                    <p className="text-xs text-muted-foreground mt-2 line-clamp-2">
+                    <p className="text-[10px] sm:text-xs text-muted-foreground mt-1 sm:mt-2 line-clamp-2">
                       {artwork.description}
                     </p>
                   )}
@@ -152,56 +153,66 @@ export default function Art() {
               className="fixed inset-0 bg-background/90 backdrop-blur-md z-[100]"
             />
             
-            <div className="fixed inset-0 z-[101] flex items-center justify-center p-4 md:p-8 pointer-events-none">
+            <div className="fixed inset-0 z-[101] flex items-end sm:items-center justify-center sm:p-4 md:p-8 pointer-events-none">
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-card/50 backdrop-blur-xl border border-primary/30 rounded-sm p-4 md:p-6 max-w-5xl max-h-[90vh] overflow-y-auto pointer-events-auto relative"
+                className="bg-card/50 backdrop-blur-xl border-t sm:border border-primary/30 sm:rounded-sm w-full sm:max-w-5xl h-[95vh] sm:h-auto sm:max-h-[90vh] pointer-events-auto relative flex flex-col"
               >
-                <button
-                  onClick={() => setExpandedId(null)}
-                  className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center border border-white/20 hover:border-primary hover:bg-primary/10 transition-all rounded-sm group z-10 bg-background/50"
-                  data-testid="button-close-artwork"
-                >
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="text-white group-hover:text-primary transition-colors">
-                    <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </button>
+                {/* Sticky Header with Close Button */}
+                <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-xl border-b border-white/10 sm:border-none px-4 sm:px-4 md:px-6 py-3 sm:py-0 sm:absolute sm:top-4 sm:right-4 sm:p-0 sm:bg-transparent sm:backdrop-blur-none flex items-center justify-between sm:block">
+                  <span className="font-mono text-[10px] text-primary/70 tracking-widest sm:hidden">
+                    {artworks?.find(a => a.id === expandedId)?.medium?.toUpperCase()}
+                  </span>
+                  <button
+                    onClick={() => setExpandedId(null)}
+                    className="w-10 h-10 flex items-center justify-center border border-white/20 hover:border-primary active:border-primary hover:bg-primary/10 active:bg-primary/10 transition-all rounded-sm group touch-manipulation bg-card/80 sm:bg-background/50"
+                    data-testid="button-close-artwork"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="text-white group-hover:text-primary group-active:text-primary transition-colors">
+                      <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                  </button>
+                </div>
 
-                {(() => {
-                  const artwork = artworks?.find(a => a.id === expandedId);
-                  if (!artwork) return null;
-                  return (
-                    <>
-                      {artwork.imageUrl && (
-                        <img 
-                          src={artwork.imageUrl} 
-                          alt={artwork.title}
-                          className="w-full h-auto max-h-[60vh] object-contain rounded-sm mb-6"
-                        />
-                      )}
-                      
-                      <div className="space-y-3">
-                        <h3 className="font-heading text-2xl md:text-3xl text-white">
-                          {artwork.title}
-                        </h3>
-                        <p className="font-mono text-sm text-primary tracking-widest">
-                          {artwork.medium}
-                        </p>
-                        {artwork.description && (
-                          <p className="text-muted-foreground leading-relaxed">
-                            {artwork.description}
-                          </p>
+                {/* Scrollable Content */}
+                <div className="flex-1 overflow-y-auto p-4 sm:p-4 md:p-6 pt-2 sm:pt-4">
+                  {(() => {
+                    const artwork = artworks?.find(a => a.id === expandedId);
+                    if (!artwork) return null;
+                    return (
+                      <>
+                        {artwork.imageUrl && (
+                          <img 
+                            src={artwork.imageUrl} 
+                            alt={artwork.title}
+                            className="w-full h-auto max-h-[50vh] sm:max-h-[60vh] object-contain rounded-sm mb-4 sm:mb-6"
+                          />
                         )}
-                      </div>
+                        
+                        <div className="space-y-2 sm:space-y-3">
+                          <h3 className="font-heading text-xl sm:text-2xl md:text-3xl text-white">
+                            {artwork.title}
+                          </h3>
+                          <p className="font-mono text-xs sm:text-sm text-primary tracking-widest">
+                            {artwork.medium}
+                          </p>
+                          {artwork.description && (
+                            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                              {artwork.description}
+                            </p>
+                          )}
+                        </div>
+                      </>
+                    );
+                  })()}
+                </div>
 
-                      <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-primary/50"></div>
-                      <div className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-primary/50"></div>
-                    </>
-                  );
-                })()}
+                {/* Decorative Elements - hidden on mobile */}
+                <div className="hidden sm:block absolute top-0 left-0 w-6 h-6 sm:w-8 sm:h-8 border-t border-l border-primary/50"></div>
+                <div className="hidden sm:block absolute bottom-0 right-0 w-6 h-6 sm:w-8 sm:h-8 border-b border-r border-primary/50"></div>
               </motion.div>
             </div>
           </>

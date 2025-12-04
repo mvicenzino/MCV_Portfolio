@@ -22,6 +22,8 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
   const accumulatedDeltaRef = useRef(0);
   const atEdgeCountRef = useRef(0);
   const [showMoreIndicator, setShowMoreIndicator] = useState(false);
+  const touchStartRef = useRef<{ y: number; time: number } | null>(null);
+  const touchDeltaRef = useRef(0);
 
   const smoothScrollTo = useCallback((element: HTMLElement) => {
     isScrollingRef.current = true;
@@ -243,6 +245,99 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
       if (scrollableContent) {
         scrollableContent.removeEventListener("scroll", handleInnerScroll);
       }
+    };
+  }, [location, setLocation]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const touchThreshold = 100;
+    const edgeTouchesRequired = 2;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartRef.current = {
+        y: e.touches[0].clientY,
+        time: Date.now()
+      };
+      touchDeltaRef.current = 0;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!touchStartRef.current || isScrollingRef.current) return;
+      
+      const deltaY = touchStartRef.current.y - e.touches[0].clientY;
+      touchDeltaRef.current = deltaY;
+    };
+
+    const handleTouchEnd = () => {
+      if (!touchStartRef.current || isScrollingRef.current) return;
+
+      const currentIndex = sections.findIndex(s => s.path === location);
+      if (currentIndex === -1) return;
+
+      const currentElement = document.getElementById(sections[currentIndex].id);
+      if (!currentElement) return;
+
+      const scrollableContent = currentElement.querySelector('[data-scrollable="true"]');
+      const deltaY = touchDeltaRef.current;
+      const absDelta = Math.abs(deltaY);
+
+      if (scrollableContent) {
+        const scrollContent = scrollableContent as HTMLElement;
+        const scrollTop = scrollContent.scrollTop;
+        const scrollHeight = scrollContent.scrollHeight;
+        const clientHeight = scrollContent.clientHeight;
+        
+        const isAtTop = scrollTop <= 5;
+        const isAtBottom = scrollTop >= scrollHeight - clientHeight - 5;
+        
+        const scrollingDown = deltaY > 0;
+        const scrollingUp = deltaY < 0;
+
+        if (scrollingDown && !isAtBottom) {
+          touchStartRef.current = null;
+          return;
+        }
+        
+        if (scrollingUp && !isAtTop) {
+          touchStartRef.current = null;
+          return;
+        }
+
+        if ((scrollingDown && isAtBottom) || (scrollingUp && isAtTop)) {
+          atEdgeCountRef.current++;
+          setShowMoreIndicator(false);
+          
+          if (atEdgeCountRef.current < edgeTouchesRequired) {
+            touchStartRef.current = null;
+            return;
+          }
+        }
+      }
+
+      if (absDelta >= touchThreshold) {
+        const direction = deltaY > 0 ? 1 : -1;
+        const nextIndex = currentIndex + direction;
+
+        if (nextIndex >= 0 && nextIndex < sections.length) {
+          setLocation(sections[nextIndex].path);
+        }
+        
+        atEdgeCountRef.current = 0;
+      }
+
+      touchStartRef.current = null;
+    };
+
+    container.addEventListener("touchstart", handleTouchStart, { passive: true });
+    container.addEventListener("touchmove", handleTouchMove, { passive: true });
+    container.addEventListener("touchend", handleTouchEnd, { passive: true });
+    
+    return () => {
+      container.removeEventListener("touchstart", handleTouchStart);
+      container.removeEventListener("touchmove", handleTouchMove);
+      container.removeEventListener("touchend", handleTouchEnd);
     };
   }, [location, setLocation]);
 
