@@ -193,7 +193,7 @@ export default function Home() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative flex-shrink-0"
               >
-                <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 relative">
+                <div className="w-28 h-28 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 relative">
                   <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-blue-500/20 rounded-sm blur-xl" />
                   <div className="absolute inset-0 border border-primary/50 rounded-sm" />
                   <div className="absolute -top-1 -left-1 w-2 h-2 sm:w-3 sm:h-3 border-t-2 border-l-2 border-primary" />
