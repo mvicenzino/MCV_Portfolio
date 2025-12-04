@@ -180,13 +180,13 @@ export default function Home() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="flex flex-col justify-center h-full pt-8 pb-20 md:pb-8 md:pt-16 px-4 sm:px-6 md:px-12 lg:px-16 overflow-y-auto" data-scrollable="true">
-      <div className="relative z-20 w-full max-w-6xl mx-auto">
-        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+    <div className="flex flex-col justify-center items-center min-h-full py-16 sm:py-12 md:py-8 px-4 sm:px-6 md:px-12 lg:px-16 overflow-y-auto" data-scrollable="true">
+      <div className="relative z-20 w-full max-w-6xl mx-auto my-auto">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center">
           {/* Left side - Hero content */}
           <div className="w-full text-center lg:text-left">
             {/* Profile image and name - stacked on mobile, side by side on tablet+ */}
-            <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 mb-4">
+            <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 mb-4 sm:mb-4">
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
