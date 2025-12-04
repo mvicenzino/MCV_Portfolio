@@ -1,96 +1,120 @@
 import { db } from "./db";
 import { projects, artworks, cvEntries } from "@shared/schema";
 
-async function seed() {
-  console.log("Seeding database...");
+const seedProjects = [
+  {
+    title: "Kindora Family OS Apps",
+    description: "Pioneering an integrated, AI-powered ecosystem that seamlessly supports the complete family journey—from nurturing toddlers to caring for elders. A comprehensive platform unifying childcare management, family coordination, and elder support into one intelligent, intuitive experience.",
+    category: "Application Development",
+    imageUrl: "/attached_assets/image_1764809902700.png",
+    tags: ["React", "TypeScript", "AI", "Mobile"],
+    order: 1,
+  },
+  {
+    title: "Enterprise Analytics Platform",
+    description: "Architected and led an enterprise-wide analytics platform for a major media organization, providing unified access to strategic dashboards, curated data catalogs, and interactive training tools. Empowered cross-functional teams to make data-driven decisions while elevating organizational data literacy.",
+    category: "Analytics & Strategy",
+    tags: ["React", "AWS", "Tableau", "Qlik", "Talend"],
+    order: 2,
+  },
+  {
+    title: "PersonaIQ: Your Personal Communication Coach",
+    description: "Engineered a mobile application that empowers users to master interpersonal communication across any personality type. Leveraging the proven DiSC personality framework, PersonaIQ delivers AI-powered insights and tactical strategies for navigating relationships with bosses, colleagues, friends, and family—transforming how people connect and communicate.",
+    category: "Mobile App",
+    imageUrl: "/attached_assets/image_1764810216858.png",
+    tags: ["React", "AI", "DiSC Framework"],
+    order: 3,
+  },
+  {
+    title: "Mobile Games",
+    description: "Designed and developed a collection of engaging mobile games tailored for young audiences. The portfolio includes BubblePop, Chicken Invaders, a Tetris Clone, BocceBlitz, Chess3D, and more—each crafted to deliver intuitive gameplay, vibrant visuals, and hours of entertainment.",
+    category: "Mobile Games",
+    tags: ["Unity", "Game Design", "Mobile Development"],
+    order: 4,
+  },
+];
 
-  // Seed Projects
-  await db.insert(projects).values([
-    {
-      title: "AI-Powered Analytics Platform",
-      description: "Built a real-time analytics dashboard using machine learning to predict customer behavior patterns. Integrated with multiple data sources and achieved 95% prediction accuracy.",
-      category: "AI & Analytics",
-      imageUrl: null,
-      tags: ["Python", "TensorFlow", "React", "PostgreSQL"],
-      url: null,
-      order: 1,
-    },
-    {
-      title: "Cybernetic Design System",
-      description: "Created a comprehensive design system for futuristic UI/UX with custom components, animations, and accessibility features. Used across multiple enterprise applications.",
-      category: "Design & Frontend",
-      imageUrl: null,
-      tags: ["React", "TypeScript", "Tailwind", "Figma"],
-      url: null,
-      order: 2,
-    },
-    {
-      title: "Neural Network Visualization Tool",
-      description: "Developed an interactive tool for visualizing deep learning model architectures and training processes in real-time. Used by researchers and students.",
-      category: "AI & Visualization",
-      imageUrl: null,
-      tags: ["JavaScript", "D3.js", "Python", "PyTorch"],
-      url: null,
-      order: 3,
-    },
-  ]);
+const seedArtworks = [
+  {
+    title: "Central Park Companions",
+    description: "A serene scene of two dogs enjoying a peaceful afternoon in Central Park.",
+    medium: "AI Generated Digital Art",
+    imageUrl: "/attached_assets/IMG_1698_1764812186481.jpeg",
+    order: 1,
+  },
+  {
+    title: "Urban Reflections",
+    description: "A contemplative study of city life through abstract forms and light.",
+    medium: "AI Generated Digital Art",
+    order: 2,
+  },
+  {
+    title: "Nature's Algorithm",
+    description: "Exploring the mathematical patterns found in natural formations.",
+    medium: "AI Generated Digital Art",
+    order: 3,
+  },
+];
 
-  // Seed Artworks
-  await db.insert(artworks).values([
-    {
-      title: "Digital Consciousness",
-      medium: "Generative AI Art",
-      description: "Exploring the intersection of human creativity and artificial intelligence through algorithmic composition.",
-      imageUrl: null,
-      order: 1,
-    },
-    {
-      title: "Neon Dreams",
-      medium: "Digital Illustration",
-      description: "A cyberpunk-inspired series capturing the essence of future urban landscapes.",
-      imageUrl: null,
-      order: 2,
-    },
-    {
-      title: "Data Patterns",
-      medium: "Algorithmic Art",
-      description: "Visualizing complex data structures as abstract art pieces using custom algorithms.",
-      imageUrl: null,
-      order: 3,
-    },
-  ]);
+const seedCvEntries = [
+  {
+    role: "Sr. Manager, Customer Experience Data & Analytics",
+    company: "Paramount",
+    period: "2021 - Present",
+    description: "Leading data strategy and analytics for customer experience initiatives across streaming platforms.",
+    order: 1,
+  },
+  {
+    role: "Manager, Business Intelligence",
+    company: "NBCUniversal",
+    period: "2018 - 2021",
+    description: "Managed BI team delivering enterprise analytics solutions and executive dashboards.",
+    order: 2,
+  },
+  {
+    role: "Senior Data Analyst",
+    company: "Discovery Communications",
+    period: "2015 - 2018",
+    description: "Developed advanced analytics models and reporting frameworks for content performance.",
+    order: 3,
+  },
+  {
+    role: "MBA, Business Analytics",
+    company: "University of Maryland",
+    period: "2014 - 2016",
+    description: "Specialized in data science and business intelligence.",
+    order: 4,
+  },
+  {
+    role: "BS, Information Systems",
+    company: "University of Maryland",
+    period: "2006 - 2010",
+    description: "Foundation in computer science and information technology.",
+    order: 5,
+  },
+];
 
-  // Seed CV Entries
-  await db.insert(cvEntries).values([
-    {
-      role: "Senior AI Engineer",
-      company: "TechCorp AI Labs",
-      period: "2022 - Present",
-      description: "Leading AI/ML initiatives, developing cutting-edge models for predictive analytics and natural language processing. Managing a team of 5 engineers.",
-      order: 1,
-    },
-    {
-      role: "Full Stack Developer",
-      company: "Digital Innovations Inc.",
-      period: "2020 - 2022",
-      description: "Built scalable web applications using React, Node.js, and cloud infrastructure. Implemented CI/CD pipelines and DevOps best practices.",
-      order: 2,
-    },
-    {
-      role: "Data Analyst",
-      company: "Analytics Solutions",
-      period: "2018 - 2020",
-      description: "Performed data analysis and visualization for Fortune 500 clients. Created automated reporting systems and dashboards.",
-      order: 3,
-    },
-  ]);
-
-  console.log("Database seeded successfully!");
-}
-
-seed()
-  .then(() => process.exit(0))
-  .catch((error) => {
+export async function seedDatabase() {
+  try {
+    const existingProjects = await db.select().from(projects);
+    
+    if (existingProjects.length === 0) {
+      console.log("Seeding database with initial data...");
+      
+      await db.insert(projects).values(seedProjects);
+      console.log(`Seeded ${seedProjects.length} projects`);
+      
+      await db.insert(artworks).values(seedArtworks);
+      console.log(`Seeded ${seedArtworks.length} artworks`);
+      
+      await db.insert(cvEntries).values(seedCvEntries);
+      console.log(`Seeded ${seedCvEntries.length} CV entries`);
+      
+      console.log("Database seeding complete!");
+    } else {
+      console.log("Database already has data, skipping seed.");
+    }
+  } catch (error) {
     console.error("Error seeding database:", error);
-    process.exit(1);
-  });
+  }
+}
