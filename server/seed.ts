@@ -95,7 +95,7 @@ const seedArtworks = [
 
 const seedCvEntries = [
   {
-    role: "Sr. Manager, Customer Experience Analytics",
+    role: "Product Owner, GTM CX Analytics and AI",
     company: "Snowflake",
     period: "2023 - Present",
     description: "Leading a high-impact team of AI specialists, Data Scientists, and Data Analysts to transform customer support data into strategic insights. Driving enterprise-wide analytics initiatives that directly influence product development and elevate customer experience. Pioneering data-driven methodologies to identify patterns, predict trends, and deliver actionable recommendations that shape business outcomes.",
