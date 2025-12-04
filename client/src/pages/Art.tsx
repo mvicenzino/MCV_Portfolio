@@ -39,13 +39,21 @@ export default function Art() {
                 transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="bg-card/20 backdrop-blur-md border border-white/5 rounded-sm overflow-hidden hover:border-primary/50 transition-all break-inside-avoid group relative"
               >
-                <div className={`w-full bg-gradient-to-b from-white/5 to-transparent ${index % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'} flex items-center justify-center group-hover:scale-105 transition-transform duration-700`}>
-                  <span className="text-white/20 font-heading text-4xl font-bold group-hover:text-primary/50 transition-colors">
-                    {index + 1}
-                  </span>
-                </div>
+                {artwork.imageUrl ? (
+                  <img 
+                    src={artwork.imageUrl} 
+                    alt={artwork.title}
+                    className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                ) : (
+                  <div className={`w-full bg-gradient-to-b from-white/5 to-transparent ${index % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'} flex items-center justify-center group-hover:scale-105 transition-transform duration-700`}>
+                    <span className="text-white/20 font-heading text-4xl font-bold group-hover:text-primary/50 transition-colors">
+                      {index + 1}
+                    </span>
+                  </div>
+                )}
                 
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                   <h4 
                     className="font-heading text-lg text-white"
                     data-testid={`text-artwork-title-${artwork.id}`}
