@@ -119,6 +119,41 @@ const seedArtworks = [
     imageUrl: "/attached_assets/A50EB9DD-B9CC-4463-BAFE-7344E1DAAC45_1_105_c_1764941218448.jpeg",
     order: 12,
   },
+  {
+    title: "King of the Pride",
+    medium: "Pencil Sketch",
+    description: "Regal and commanding, this lion portrait captures the quiet dignity of nature's most iconic predator. Soft graphite strokes create a flowing mane that frames piercing, soulful eyes.",
+    imageUrl: "/attached_assets/00084647-4807-4354-8926-E0A9168E5AEF_1_105_c_1764941250852.jpeg",
+    order: 13,
+  },
+  {
+    title: "Behind the Mask",
+    medium: "Charcoal Drawing",
+    description: "A haunting figure emerges from shadow, face hidden behind a protective mask. This atmospheric study explores themes of vulnerability, isolation, and the barriers we construct between ourselves and the world.",
+    imageUrl: "/attached_assets/9638AEA8-8F82-4131-A395-1AEBFDECEAD5_1_105_c_1764941256047.jpeg",
+    order: 14,
+  },
+  {
+    title: "Braided",
+    medium: "Pencil Portrait",
+    description: "Delicate features and expressive eyes draw you into this charming character study. The carefully rendered braid adds a touch of whimsy to this portrait of youthful innocence.",
+    imageUrl: "/attached_assets/593E2F08-984A-4D51-A349-B57CC4B34B4D_1_105_c_1764941261783.jpeg",
+    order: 15,
+  },
+  {
+    title: "Little Roar",
+    medium: "Pencil Sketch",
+    description: "Boundless energy and joy captured in a playful young lion cub. This lighthearted sketch celebrates the spirit of adventure and the pure happiness of youth.",
+    imageUrl: "/attached_assets/5C217E66-129E-4081-A9FD-10D314F121C2_1_105_c_1764941270151.jpeg",
+    order: 16,
+  },
+  {
+    title: "The Comedian",
+    medium: "Graphite Portrait",
+    description: "A candid portrait study capturing personality and presence through careful observation. The subject's gaze and posture tell a story of contemplation and quiet intensity.",
+    imageUrl: "/attached_assets/1F3BD427-177A-4C4D-9EC6-FE842195B398_1_105_c_1764941286136.jpeg",
+    order: 17,
+  },
 ];
 
 const seedCvEntries = [
