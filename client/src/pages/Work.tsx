@@ -160,6 +160,43 @@ export default function Work() {
                       </div>
                     </div>
                   </div>
+                ) : expandedProject.title === "Enterprise Analytics Platform" ? (
+                  <div className="w-full aspect-video bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-sm mb-6 relative overflow-hidden">
+                    <div className="absolute inset-0">
+                      {/* User Flow Diagram - background, bottom */}
+                      <div className="absolute left-[2%] bottom-[5%] w-[35%] h-[40%] transform -rotate-2 shadow-xl shadow-black/30 border border-white/10 rounded-sm overflow-hidden z-10 hover:z-50 transition-all duration-300 hover:scale-110">
+                        <img 
+                          src="/attached_assets/image_1764943484714.png" 
+                          alt="User Flow Diagram"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      {/* Dashboard Catalog - left middle */}
+                      <div className="absolute left-[8%] top-[8%] w-[45%] h-[55%] transform rotate-1 shadow-xl shadow-primary/20 border border-white/20 rounded-sm overflow-hidden z-20 hover:z-50 transition-all duration-300 hover:scale-105">
+                        <img 
+                          src="/attached_assets/image_1764943443781.png" 
+                          alt="Dashboard Catalog"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      {/* Search Results - right top */}
+                      <div className="absolute right-[5%] top-[5%] w-[48%] h-[60%] transform -rotate-1 shadow-xl shadow-cyan-500/20 border border-primary/30 rounded-sm overflow-hidden z-30 hover:z-50 transition-all duration-300 hover:scale-105">
+                        <img 
+                          src="/attached_assets/image_1764943462963.png" 
+                          alt="Analytics Dashboard"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      {/* Course Library - right bottom, front */}
+                      <div className="absolute right-[15%] bottom-[8%] w-[42%] h-[50%] transform rotate-2 shadow-2xl shadow-primary/30 border border-primary/40 rounded-sm overflow-hidden z-40 hover:z-50 transition-all duration-300 hover:scale-105">
+                        <img 
+                          src="/attached_assets/image_1764943355234.png" 
+                          alt="Course Library"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
                 ) : expandedProject.imageUrl ? (
                   <div className="w-full aspect-video bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-sm mb-6 relative overflow-hidden">
                     <img 
