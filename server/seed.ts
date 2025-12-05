@@ -168,6 +168,13 @@ const seedArtworks = [
     imageUrl: "/attached_assets/E9267CF8-3E21-4F56-9A11-A88A058C5F51_1_105_c_1764941345803.jpeg",
     order: 19,
   },
+  {
+    title: "Pop Roses",
+    medium: "AI-Generated Art",
+    description: "Bold and vibrant, this pop art-inspired piece transforms classic roses into a striking visual statement. Hot pink blooms burst against deep blue, framed by golden foliage in a celebration of color and contrast.",
+    imageUrl: "/attached_assets/600FE0C2-8270-4B50-90C1-05E2C3E4D936_1_105_c_1764941390398.jpeg",
+    order: 20,
+  },
 ];
 
 const seedCvEntries = [
