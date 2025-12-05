@@ -14,6 +14,7 @@ const seedProjects = [
     title: "Enterprise Analytics Platform",
     description: "Architected and led an enterprise-wide analytics platform for a major media organization, providing unified access to strategic dashboards, curated data catalogs, and interactive training tools. Empowered cross-functional teams to make data-driven decisions while elevating organizational data literacy.",
     category: "Analytics & Strategy",
+    imageUrl: "/attached_assets/image_1764943355234.png",
     tags: ["React", "AWS", "Tableau", "Qlik", "Talend"],
     order: 2,
   },
