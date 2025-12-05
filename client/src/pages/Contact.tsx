@@ -53,8 +53,8 @@ export default function Contact() {
             <div className="space-y-6 sm:space-y-8">
               <div>
                 <h3 className="text-[10px] sm:text-xs font-mono text-primary mb-1.5 sm:mb-2 uppercase tracking-widest">Direct Line</h3>
-                <a href="mailto:hello@michaelvicenzino.com" className="text-sm sm:text-lg md:text-2xl hover:text-primary active:text-primary transition-colors font-heading break-all">
-                  hello@michaelvicenzino.com
+                <a href="mailto:mvicenzino@gmail.com" className="text-sm sm:text-lg md:text-2xl hover:text-primary active:text-primary transition-colors font-heading break-all">
+                  mvicenzino@gmail.com
                 </a>
               </div>
               
