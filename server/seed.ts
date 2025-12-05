@@ -189,6 +189,13 @@ const seedArtworks = [
     imageUrl: "/attached_assets/3D25968F-B990-41EB-A597-63D039BA9AD9_1_105_c_1764941509315.jpeg",
     order: 22,
   },
+  {
+    title: "Bench Friends",
+    medium: "Pencil Composition",
+    description: "A tender 4th grade composition from Mt. View School showing two young friends sharing a quiet moment on a bench. This early work demonstrates an eye for storytelling and emotional connection through art.",
+    imageUrl: "/attached_assets/69182EF8-475E-411A-90FA-042171B5964C_1_105_c_1764941546498.jpeg",
+    order: 23,
+  },
 ];
 
 const seedCvEntries = [
