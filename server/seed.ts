@@ -175,6 +175,13 @@ const seedArtworks = [
     imageUrl: "/attached_assets/600FE0C2-8270-4B50-90C1-05E2C3E4D936_1_105_c_1764941390398.jpeg",
     order: 20,
   },
+  {
+    title: "Mystery Inc.",
+    medium: "Pencil Sketch",
+    description: "A nostalgic tribute to Saturday morning cartoons. The beloved mystery-solving gang finds themselves in another spooky situation, with expressive faces capturing that classic mix of fear and friendship.",
+    imageUrl: "/attached_assets/6C20E49F-CC53-4460-BC5F-F1D3B27872AA_1_105_c_1764941425228.jpeg",
+    order: 21,
+  },
 ];
 
 const seedCvEntries = [
