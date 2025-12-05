@@ -130,7 +130,15 @@ export async function seedDatabase() {
     }
     
     const existingArtworks = await db.select().from(artworks);
-    if (existingArtworks.length === 0) {
+    const hasCorrectArtworks = existingArtworks.some(a => 
+      a.medium?.includes("AI-Generated") || a.medium?.includes("Digital")
+    );
+    
+    if (existingArtworks.length === 0 || !hasCorrectArtworks) {
+      if (existingArtworks.length > 0) {
+        await db.delete(artworks);
+        console.log("Cleared old artworks data");
+      }
       await db.insert(artworks).values(seedArtworks);
       console.log(`Seeded ${seedArtworks.length} artworks`);
     } else {
