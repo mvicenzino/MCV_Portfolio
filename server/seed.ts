@@ -91,6 +91,13 @@ const seedArtworks = [
     imageUrl: "/attached_assets/9F9A6931-99D4-4DFE-AD56-F056D1FBD092_1_102_o_1764811204574.jpeg",
     order: 8,
   },
+  {
+    title: "Urban Shadows",
+    medium: "Charcoal Drawing",
+    description: "A powerful charcoal study capturing the weight of urban struggle. Figures crowd together in a raw, emotional composition that speaks to shared human experience and the complexities of city life.",
+    imageUrl: "/attached_assets/image_1764940745879.jpeg",
+    order: 9,
+  },
 ];
 
 const seedCvEntries = [
