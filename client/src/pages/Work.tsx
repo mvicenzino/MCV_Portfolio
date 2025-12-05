@@ -139,7 +139,28 @@ export default function Work() {
                 <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 pt-2 sm:pt-6">
 
                 {/* Screenshot or Placeholder */}
-                {expandedProject.imageUrl ? (
+                {expandedProject.title === "Mobile Games" ? (
+                  <div className="w-full aspect-video bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-sm mb-6 relative overflow-hidden">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      {/* BubblePop - left side, slightly behind */}
+                      <div className="absolute left-[5%] top-[10%] w-[55%] h-[85%] transform -rotate-3 shadow-2xl shadow-primary/20 border border-white/20 rounded-sm overflow-hidden z-10 hover:z-30 transition-all duration-300 hover:scale-105">
+                        <img 
+                          src="/attached_assets/image_1764943146882.png" 
+                          alt="BubblePop Game"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      {/* Chicken Invaders - right side, slightly in front */}
+                      <div className="absolute right-[5%] top-[5%] w-[55%] h-[85%] transform rotate-2 shadow-2xl shadow-cyan-500/30 border border-primary/30 rounded-sm overflow-hidden z-20 hover:z-30 transition-all duration-300 hover:scale-105">
+                        <img 
+                          src="/attached_assets/image_1764943207622.png" 
+                          alt="Chicken Invaders Game"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ) : expandedProject.imageUrl ? (
                   <div className="w-full aspect-video bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-sm mb-6 relative overflow-hidden">
                     <img 
                       src={expandedProject.imageUrl} 
