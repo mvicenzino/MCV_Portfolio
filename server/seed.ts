@@ -286,11 +286,14 @@ export async function seedDatabase() {
     }
     
     const existingArtworks = await db.select().from(artworks);
+    const expectedArtworkCount = seedArtworks.length;
+    const hasAllArtworks = existingArtworks.length >= expectedArtworkCount;
     const hasCorrectArtworks = existingArtworks.some(a => 
-      a.medium?.includes("AI-Generated") || a.medium?.includes("Digital")
+      a.medium?.includes("AI-Generated") || a.medium?.includes("Digital") || 
+      a.medium?.includes("Pencil") || a.medium?.includes("Charcoal")
     );
     
-    if (existingArtworks.length === 0 || !hasCorrectArtworks) {
+    if (existingArtworks.length === 0 || !hasCorrectArtworks || !hasAllArtworks) {
       if (existingArtworks.length > 0) {
         await db.delete(artworks);
         console.log("Cleared old artworks data");
