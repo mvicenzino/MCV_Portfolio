@@ -182,6 +182,13 @@ const seedArtworks = [
     imageUrl: "/attached_assets/6C20E49F-CC53-4460-BC5F-F1D3B27872AA_1_105_c_1764941425228.jpeg",
     order: 21,
   },
+  {
+    title: "Ahoy, Donald!",
+    medium: "Colored Pencil",
+    description: "A charming childhood creation from 4th grade at Mt. View School. This cheerful Donald Duck captures the joy of early artistic expression and a lifelong love of drawing.",
+    imageUrl: "/attached_assets/3D25968F-B990-41EB-A597-63D039BA9AD9_1_105_c_1764941509315.jpeg",
+    order: 22,
+  },
 ];
 
 const seedCvEntries = [
