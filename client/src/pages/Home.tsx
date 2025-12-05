@@ -182,7 +182,7 @@ export default function Home() {
   return (
     <div className="flex flex-col justify-start items-center min-h-full pt-32 sm:pt-20 pb-28 sm:pb-12 md:py-8 px-4 sm:px-6 md:px-12 lg:px-16 overflow-y-auto" data-scrollable="true">
       <div className="relative z-20 w-full max-w-6xl mx-auto">
-        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center lg:items-start">
           {/* Left side - Hero content */}
           <div className="w-full text-center lg:text-left">
             {/* Profile image and name - stacked on mobile, side by side on tablet+ */}
