@@ -74,7 +74,7 @@ export default function Contact() {
                     LinkedIn
                   </a>
                   <a 
-                    href="https://github.com/michaelvicenzino" 
+                    href="https://github.com/mvicenzino" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-[10px] sm:text-xs md:text-sm uppercase tracking-widest hover:text-background hover:bg-primary active:text-background active:bg-primary transition-all border border-white/20 px-3 sm:px-4 md:px-6 py-2.5 sm:py-2 md:py-3 rounded-sm flex items-center gap-2 min-h-[44px] touch-manipulation"
