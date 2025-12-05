@@ -83,10 +83,9 @@ export default function Art() {
               <motion.div 
                 key={artwork.id}
                 data-testid={`card-artwork-${artwork.id}`}
-                initial={{ opacity: 0, y: 40, scale: 0.9, rotateX: 10 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
                 onClick={() => setExpandedId(artwork.id)}
                 className="bg-card/20 backdrop-blur-md border border-white/5 rounded-sm overflow-hidden hover:border-primary/50 active:border-primary/50 transition-all break-inside-avoid group relative cursor-pointer touch-manipulation"
               >
