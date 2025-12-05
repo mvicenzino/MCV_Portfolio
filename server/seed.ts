@@ -154,6 +154,20 @@ const seedArtworks = [
     imageUrl: "/attached_assets/1F3BD427-177A-4C4D-9EC6-FE842195B398_1_105_c_1764941286136.jpeg",
     order: 17,
   },
+  {
+    title: "Eddie Lives",
+    medium: "Colored Pencil",
+    description: "A tribute to heavy metal's most iconic mascot. This detailed colored pencil rendering captures the menacing energy of rock's undead legend, complete with flowing hair and signature yellow jacket.",
+    imageUrl: "/attached_assets/567F9194-1269-4148-B452-AB419E006C36_1_105_c_1764941313206.jpeg",
+    order: 18,
+  },
+  {
+    title: "Profile in Purple",
+    medium: "Ballpoint Pen",
+    description: "A contemplative profile study rendered entirely in ballpoint pen. The meditative expression and closed eyes suggest a moment of quiet introspection, with textured crosshatching creating depth and shadow.",
+    imageUrl: "/attached_assets/E9267CF8-3E21-4F56-9A11-A88A058C5F51_1_105_c_1764941345803.jpeg",
+    order: 19,
+  },
 ];
 
 const seedCvEntries = [
