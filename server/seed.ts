@@ -196,6 +196,13 @@ const seedArtworks = [
     imageUrl: "/attached_assets/69182EF8-475E-411A-90FA-042171B5964C_1_105_c_1764941546498.jpeg",
     order: 23,
   },
+  {
+    title: "Polar Paws",
+    medium: "Ink Sketch",
+    description: "An adorable polar bear rendered in loose, expressive ink strokes. The playful pose and soulful eyes capture the gentle nature of these magnificent arctic creatures.",
+    imageUrl: "/attached_assets/673A8A5E-FE02-4CB1-B631-0E49B68BF73E_1_105_c_1764941574360.jpeg",
+    order: 24,
+  },
 ];
 
 const seedCvEntries = [
