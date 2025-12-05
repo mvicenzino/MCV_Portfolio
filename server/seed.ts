@@ -116,7 +116,7 @@ const seedArtworks = [
     title: "Why So Serious",
     medium: "Ink Sketch",
     description: "Chaotic energy captured in frenzied ink strokes. This expressive portrait channels the unsettling madness of an iconic villain, with wild hair and a menacing grin that asks the eternal question.",
-    imageUrl: "/attached_assets/A50EB9DD-B9CC-4463-BAFE-7344E1DAAC45_1_105_c_1764941218448.jpeg",
+    imageUrl: "/attached_assets/image_1764942239629.jpeg",
     order: 12,
   },
   {
