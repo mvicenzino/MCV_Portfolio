@@ -19,10 +19,13 @@ export default function Art() {
   });
 
   const filteredArtworks = artworks?.filter(artwork => {
+    const medium = artwork.medium?.toLowerCase() || "";
+    const isAiGenerated = medium.includes("ai-generated") || medium.startsWith("digital");
+    
     if (activeTab === "ai") {
-      return artwork.medium?.toLowerCase().includes("ai") || artwork.medium?.toLowerCase().includes("digital");
+      return isAiGenerated;
     }
-    return !artwork.medium?.toLowerCase().includes("ai") && !artwork.medium?.toLowerCase().includes("digital");
+    return !isAiGenerated;
   });
 
   return (
