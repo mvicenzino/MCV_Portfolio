@@ -203,6 +203,48 @@ const seedArtworks = [
     imageUrl: "/attached_assets/673A8A5E-FE02-4CB1-B631-0E49B68BF73E_1_105_c_1764941574360.jpeg",
     order: 24,
   },
+  {
+    title: "Stardust",
+    medium: "Charcoal Portrait",
+    description: "A tribute to the Starman himself. This evocative portrait captures the iconic lightning bolt and otherworldly presence of rock's most legendary shapeshifter.",
+    imageUrl: "/attached_assets/7A6A9F21-4BF5-402C-B174-5015CB440DFA_1_105_c_1764941582410.jpeg",
+    order: 25,
+  },
+  {
+    title: "Brooklyn Pup",
+    medium: "Graphite Drawing",
+    description: "A curious pup poses before the iconic Brooklyn Bridge and Manhattan skyline. This charming piece blends portrait work with architectural rendering in a love letter to New York City.",
+    imageUrl: "/attached_assets/639E3EF3-EDAD-4D0C-A505-47B62E755F91_1_105_c_1764941604197.jpeg",
+    order: 26,
+  },
+  {
+    title: "Soulful Eyes",
+    medium: "Charcoal Portrait",
+    description: "Deep, expressive eyes peer out from a cloud of soft fur in this detailed pet portrait. Every strand is carefully rendered to capture the gentle personality within.",
+    imageUrl: "/attached_assets/3713B57D-4544-443C-BBA4-597A1DF1FBDF_1_105_c_1764941625934.jpeg",
+    order: 27,
+  },
+  {
+    title: "Sands of Time",
+    medium: "Pencil Drawing",
+    description: "A surrealist composition featuring a classical face emerging from desert sands beneath a distant sun. This dreamlike scene explores themes of eternity, memory, and the passage of time.",
+    imageUrl: "/attached_assets/B846EB7B-68E3-436A-BC7D-6048EC975AED_1_105_c_1764941634251.jpeg",
+    order: 28,
+  },
+  {
+    title: "Quiet Moments",
+    medium: "Graphite Study",
+    description: "A contemplative figure rests by a window, captured in rich graphite tones. The play of light and shadow creates an atmosphere of peaceful introspection.",
+    imageUrl: "/attached_assets/9A998332-DDDB-436E-9AA6-A6763164DCB1_1_201_a_1764941648636.jpeg",
+    order: 29,
+  },
+  {
+    title: "Vanitas",
+    medium: "Ink and Graphite",
+    description: "A memento mori study pairing an animal skull with the folds of a denim jacket. This still life explores the juxtaposition of mortality and everyday objects with meticulous detail.",
+    imageUrl: "/attached_assets/D4919F83-D2EF-4533-8585-A9CA9A48EE7F_1_105_c_1764941661858.jpeg",
+    order: 30,
+  },
 ];
 
 const seedCvEntries = [
