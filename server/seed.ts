@@ -98,6 +98,27 @@ const seedArtworks = [
     imageUrl: "/attached_assets/image_1764940745879.jpeg",
     order: 9,
   },
+  {
+    title: "The Visionary",
+    medium: "Pencil Portrait",
+    description: "A detailed pencil portrait study capturing the contemplative essence of innovation and creative vision. Delicate cross-hatching brings depth and dimension to this tribute to forward-thinking leadership.",
+    imageUrl: "/attached_assets/FDC80AA9-5A2A-4572-82C1-6E00FBBE8D0F_1_105_c_1764941204152.jpeg",
+    order: 10,
+  },
+  {
+    title: "Whispered Features",
+    medium: "Charcoal Study",
+    description: "An intimate exploration of human features rendered in soft charcoal. The subtle gradients capture the quiet poetry found in the curves of a profile—nose and lips emerging from shadow.",
+    imageUrl: "/attached_assets/61086E10-8B0C-4366-8FAA-D79ADB3BDE91_1_105_c_1764941212391.jpeg",
+    order: 11,
+  },
+  {
+    title: "Why So Serious",
+    medium: "Ink Sketch",
+    description: "Chaotic energy captured in frenzied ink strokes. This expressive portrait channels the unsettling madness of an iconic villain, with wild hair and a menacing grin that asks the eternal question.",
+    imageUrl: "/attached_assets/A50EB9DD-B9CC-4463-BAFE-7344E1DAAC45_1_105_c_1764941218448.jpeg",
+    order: 12,
+  },
 ];
 
 const seedCvEntries = [
