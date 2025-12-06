@@ -254,6 +254,29 @@ export default function Work() {
                     </motion.div>
                   </div>
                 )}
+
+                {/* View Project Link */}
+                {expandedProject.url && (
+                  <div className="mt-4 sm:mt-6">
+                    <a 
+                      href={expandedProject.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid={`link-project-${expandedProject.id}`}
+                      className="inline-flex items-center gap-2 font-mono text-sm sm:text-base text-primary border border-primary/50 bg-primary/10 px-4 sm:px-6 py-2 sm:py-3 rounded-sm hover:bg-primary/20 hover:border-primary transition-all duration-300 group"
+                    >
+                      <span>View Project</span>
+                      <svg 
+                        className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" 
+                        fill="none" 
+                        viewBox="0 0 24 24" 
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                    </a>
+                  </div>
+                )}
                 </div>
 
                 {/* Decorative Elements - hidden on mobile */}

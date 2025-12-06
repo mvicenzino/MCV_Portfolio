@@ -6,8 +6,9 @@ const seedProjects = [
     title: "Kindora Family OS Apps",
     description: "Pioneering an integrated, AI-powered ecosystem that seamlessly supports the complete family journey—from nurturing toddlers to caring for elders. A comprehensive platform unifying childcare management, family coordination, and elder support into one intelligent, intuitive experience.",
     category: "Application Development",
-    imageUrl: "/attached_assets/image_1764809902700.png",
+    imageUrl: "/attached_assets/screenshot-1765060846911.png",
     tags: ["React", "TypeScript", "AI", "Mobile"],
+    url: "https://kindora.ai/",
     order: 1,
   },
   {
@@ -22,8 +23,9 @@ const seedProjects = [
     title: "PersonaIQ: Your Personal Communication Coach",
     description: "Engineered a mobile application that empowers users to master interpersonal communication across any personality type. Leveraging the proven DiSC personality framework, PersonaIQ delivers AI-powered insights and tactical strategies for navigating relationships with bosses, colleagues, friends, and family—transforming how people connect and communicate.",
     category: "Mobile App",
-    imageUrl: "/attached_assets/image_1764810216858.png",
+    imageUrl: "/attached_assets/screenshot-1765060857951.png",
     tags: ["React", "AI", "DiSC Framework"],
+    url: "https://personaiq.org/",
     order: 3,
   },
   {
@@ -51,6 +53,15 @@ const seedProjects = [
     tags: ["Three.js", "React", "WebGL", "Game Development"],
     url: "https://chess-3D.replit.app",
     order: 6,
+  },
+  {
+    title: "Kindora Calendar",
+    description: "A unified family calendar that keeps everyone connected and coordinated. Share schedules with caregivers, track medical appointments, coordinate family events, and support aging parents with trusted access for health aides and family coordinators.",
+    category: "Web Application",
+    imageUrl: "/attached_assets/screenshot-1765060853130.png",
+    tags: ["React", "TypeScript", "Calendar", "Family"],
+    url: "https://calendora.replit.app/",
+    order: 7,
   },
 ];
 
