@@ -164,6 +164,19 @@ const sectionTiles = [
   },
   { 
     id: "04", 
+    name: "JOURNEY", 
+    path: "/journey", 
+    description: "My story & vision",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M12 22V12"/>
+        <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7"/>
+      </svg>
+    )
+  },
+  { 
+    id: "05", 
     name: "CONTACT", 
     path: "/contact", 
     description: "Let's connect",
@@ -297,7 +310,8 @@ export default function Home() {
                       {tile.id === "01" && <><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></>}
                       {tile.id === "02" && <><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></>}
                       {tile.id === "03" && <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></>}
-                      {tile.id === "04" && <><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></>}
+                      {tile.id === "04" && <><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 8v8M8 12h8"/></>}
+                      {tile.id === "05" && <><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></>}
                     </svg>
                   </div>
                 </div>

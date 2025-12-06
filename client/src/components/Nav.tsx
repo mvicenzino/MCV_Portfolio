@@ -9,7 +9,8 @@ const Nav = () => {
     { name: "WORK", href: "/work", id: "01" },
     { name: "ART", href: "/art", id: "02" },
     { name: "CV", href: "/cv", id: "03" },
-    { name: "CONTACT", href: "/contact", id: "04" },
+    { name: "JOURNEY", href: "/journey", id: "04" },
+    { name: "CONTACT", href: "/contact", id: "05" },
   ];
 
   return (

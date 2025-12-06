@@ -6,6 +6,7 @@ const sections = [
   { id: "work", path: "/work" },
   { id: "art", path: "/art" },
   { id: "cv", path: "/cv" },
+  { id: "journey", path: "/journey" },
   { id: "contact", path: "/contact" },
 ];
 
