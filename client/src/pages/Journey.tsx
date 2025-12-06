@@ -34,8 +34,11 @@ export default function Journey() {
             
             <div className="font-mono text-primary text-xs sm:text-sm mb-3 tracking-widest">1997 // DEFINING MOMENT</div>
             <h3 className="font-heading text-xl sm:text-2xl md:text-3xl text-white mb-4">Deep Blue vs. Garry Kasparov</h3>
-            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-4">
               One of the first defining moments came in 1997, when I led the creative direction for IBM's historic Deep Blue vs. Garry Kasparov rematch. Standing behind the scenes of an event where a world champion faced a machine didn't just change my career—<span className="text-primary">it reframed how I saw the future.</span> It was the earliest glimpse of what would become modern AI, a moment that revealed both the promise and responsibility of building technology that interacts directly with human intelligence. That experience stayed with me, quietly influencing the choices I'd make years later.
+            </p>
+            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+              The poster from that match now lives in the <a href="https://americanhistory.si.edu/collections/object/nmah_1022949" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 underline underline-offset-2 transition-colors">Smithsonian Institution's permanent collection</a>—a small reminder that some moments become history.
             </p>
           </motion.div>
 
