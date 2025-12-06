@@ -12,12 +12,21 @@ const seedProjects = [
     order: 1,
   },
   {
+    title: "Kindora Calendar",
+    description: "A unified family calendar that keeps everyone connected and coordinated. Share schedules with caregivers, track medical appointments, coordinate family events, and support aging parents with trusted access for health aides and family coordinators.",
+    category: "Web Application",
+    imageUrl: "/attached_assets/screenshot-1765060853130.png",
+    tags: ["React", "TypeScript", "Calendar", "Family"],
+    url: "https://calendora.replit.app/",
+    order: 2,
+  },
+  {
     title: "Enterprise Analytics Platform",
     description: "Architected and led an enterprise-wide analytics platform for a major media organization, providing unified access to strategic dashboards, curated data catalogs, and interactive training tools. Empowered cross-functional teams to make data-driven decisions while elevating organizational data literacy.",
     category: "Analytics & Strategy",
     imageUrl: "/attached_assets/image_1764943355234.png",
     tags: ["React", "AWS", "Tableau", "Qlik", "Talend"],
-    order: 2,
+    order: 3,
   },
   {
     title: "PersonaIQ: Your Personal Communication Coach",
@@ -26,7 +35,7 @@ const seedProjects = [
     imageUrl: "/attached_assets/screenshot-1765060857951.png",
     tags: ["React", "AI", "DiSC Framework"],
     url: "https://personaiq.org/",
-    order: 3,
+    order: 4,
   },
   {
     title: "Mobile Games",
@@ -34,7 +43,7 @@ const seedProjects = [
     category: "Mobile Games",
     imageUrl: "/attached_assets/image_1764943146882.png",
     tags: ["Unity", "Game Design", "Mobile Development"],
-    order: 4,
+    order: 5,
   },
   {
     title: "PromptPal: AI Prompt Library",
@@ -43,7 +52,7 @@ const seedProjects = [
     imageUrl: "/attached_assets/screenshot-1765029597686.png",
     tags: ["React", "TypeScript", "AI", "SaaS"],
     url: "https://mvicenzino-prompt-catalog-mv.vercel.app/",
-    order: 5,
+    order: 6,
   },
   {
     title: "Chess 3D",
@@ -52,15 +61,6 @@ const seedProjects = [
     imageUrl: "/attached_assets/screenshot-1765060630279.png",
     tags: ["Three.js", "React", "WebGL", "Game Development"],
     url: "https://chess-3D.replit.app",
-    order: 6,
-  },
-  {
-    title: "Kindora Calendar",
-    description: "A unified family calendar that keeps everyone connected and coordinated. Share schedules with caregivers, track medical appointments, coordinate family events, and support aging parents with trusted access for health aides and family coordinators.",
-    category: "Web Application",
-    imageUrl: "/attached_assets/screenshot-1765060853130.png",
-    tags: ["React", "TypeScript", "Calendar", "Family"],
-    url: "https://calendora.replit.app/",
     order: 7,
   },
 ];
