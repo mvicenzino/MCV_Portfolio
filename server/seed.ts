@@ -34,6 +34,15 @@ const seedProjects = [
     tags: ["Unity", "Game Design", "Mobile Development"],
     order: 4,
   },
+  {
+    title: "PromptPal: AI Prompt Library",
+    description: "Built the ultimate library for managing, organizing, and running AI prompts. PromptPal helps power users, developers, and creatives supercharge their AI workflow with smart organization, one-click execution across ChatGPT, Claude, Gemini, and Perplexity, plus community sharing features.",
+    category: "Web Application",
+    imageUrl: "/attached_assets/screenshot-1765029597686.png",
+    tags: ["React", "TypeScript", "AI", "SaaS"],
+    url: "https://mvicenzino-prompt-catalog-mv.vercel.app/",
+    order: 5,
+  },
 ];
 
 const seedArtworks = [
