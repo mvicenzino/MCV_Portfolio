@@ -6,10 +6,10 @@ const Nav = () => {
 
   const links = [
     { name: "HOME", href: "/", id: "00" },
-    { name: "WORK", href: "/work", id: "01" },
-    { name: "ART", href: "/art", id: "02" },
-    { name: "CV", href: "/cv", id: "03" },
-    { name: "JOURNEY", href: "/journey", id: "04" },
+    { name: "JOURNEY", href: "/journey", id: "01" },
+    { name: "WORK", href: "/work", id: "02" },
+    { name: "ART", href: "/art", id: "03" },
+    { name: "CV", href: "/cv", id: "04" },
     { name: "CONTACT", href: "/contact", id: "05" },
   ];
 

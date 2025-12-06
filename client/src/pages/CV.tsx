@@ -27,7 +27,7 @@ export default function CV() {
     <div className="flex flex-col pt-16 sm:pt-20 md:pt-24 flex-1 overflow-y-auto pb-24 md:pb-8" data-scrollable="true">
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 md:px-8 pb-24">
         <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-6 sm:mb-8 md:mb-12 border-b border-white/10 pb-3 sm:pb-4">
-          <span className="font-mono text-primary text-base sm:text-xl">03.</span>
+          <span className="font-mono text-primary text-base sm:text-xl">04.</span>
           <h1 className="font-heading text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold text-white">
             CURRICULUM VITAE
           </h1>
