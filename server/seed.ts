@@ -307,7 +307,14 @@ export async function seedDatabase() {
     console.log("Checking database for missing data...");
     
     const existingProjects = await db.select().from(projects);
-    if (existingProjects.length === 0) {
+    const expectedProjectCount = seedProjects.length;
+    const hasAllProjects = existingProjects.length >= expectedProjectCount;
+    
+    if (existingProjects.length === 0 || !hasAllProjects) {
+      if (existingProjects.length > 0) {
+        await db.delete(projects);
+        console.log("Cleared old projects data to reseed with updated content");
+      }
       await db.insert(projects).values(seedProjects);
       console.log(`Seeded ${seedProjects.length} projects`);
     } else {
