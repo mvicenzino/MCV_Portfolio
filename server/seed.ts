@@ -39,7 +39,7 @@ const seedProjects = [
   },
   {
     title: "Mobile Games",
-    description: "Designed and developed a collection of engaging mobile games tailored for young audiences. The portfolio includes BubblePop, Chicken Invaders, a Tetris Clone, BocceBlitz, Chess3D, and more—each crafted to deliver intuitive gameplay, vibrant visuals, and hours of entertainment.",
+    description: "Designed and developed a collection of engaging mobile games and apps tailored for young audiences. The portfolio includes BubblePop, Chicken Invaders, Kiddo Chore, a Tetris Clone, BocceBlitz, Chess3D, and more—each crafted to deliver intuitive gameplay, vibrant visuals, and hours of entertainment.",
     category: "Mobile Games",
     imageUrl: "/attached_assets/image_1764943146882.png",
     tags: ["Unity", "Game Design", "Mobile Development"],

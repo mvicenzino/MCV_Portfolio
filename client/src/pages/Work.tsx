@@ -153,16 +153,24 @@ export default function Work() {
                 {expandedProject.title === "Mobile Games" ? (
                   <div className="w-full aspect-video bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-sm mb-6 relative overflow-hidden">
                     <div className="absolute inset-0 flex items-center justify-center">
-                      {/* BubblePop - left side, slightly behind */}
-                      <div className="absolute left-[5%] top-[10%] w-[55%] h-[85%] transform -rotate-3 shadow-2xl shadow-primary/20 border border-white/20 rounded-sm overflow-hidden z-10 hover:z-30 transition-all duration-300 hover:scale-105">
+                      {/* BubblePop - left side, behind */}
+                      <div className="absolute left-[2%] top-[8%] w-[45%] h-[80%] transform -rotate-3 shadow-2xl shadow-primary/20 border border-white/20 rounded-sm overflow-hidden z-10 hover:z-40 transition-all duration-300 hover:scale-105">
                         <img 
                           src="/attached_assets/image_1764943146882.png" 
                           alt="BubblePop Game"
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      {/* Chicken Invaders - right side, slightly in front */}
-                      <div className="absolute right-[5%] top-[5%] w-[55%] h-[85%] transform rotate-2 shadow-2xl shadow-cyan-500/30 border border-primary/30 rounded-sm overflow-hidden z-20 hover:z-30 transition-all duration-300 hover:scale-105">
+                      {/* Kiddo Chore - center, middle layer */}
+                      <div className="absolute left-[28%] top-[5%] w-[45%] h-[85%] transform rotate-1 shadow-2xl shadow-blue-500/30 border border-blue-400/30 rounded-sm overflow-hidden z-20 hover:z-40 transition-all duration-300 hover:scale-105">
+                        <img 
+                          src="/attached_assets/screenshot-1765110748526.png" 
+                          alt="Kiddo Chore App"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      {/* Chicken Invaders - right side, front */}
+                      <div className="absolute right-[2%] top-[10%] w-[45%] h-[80%] transform rotate-3 shadow-2xl shadow-cyan-500/30 border border-primary/30 rounded-sm overflow-hidden z-30 hover:z-40 transition-all duration-300 hover:scale-105">
                         <img 
                           src="/attached_assets/image_1764943207622.png" 
                           alt="Chicken Invaders Game"
