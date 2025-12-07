@@ -193,9 +193,9 @@ export default function Home() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-full pt-12 pb-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-12 lg:px-16 overflow-y-auto" data-scrollable="true">
+    <div className="flex flex-col justify-start sm:justify-center items-center min-h-full pt-6 pb-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-12 lg:px-16 overflow-y-auto" data-scrollable="true">
       <div className="relative z-20 w-full max-w-6xl mx-auto">
-        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center lg:items-start">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-16 items-center lg:items-start">
           {/* Left side - Hero content */}
           <div className="w-full text-center lg:text-left">
             {/* Profile image and name - stacked on mobile, side by side on tablet+ */}
@@ -206,7 +206,7 @@ export default function Home() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="relative flex-shrink-0"
               >
-                <div className="w-28 h-28 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 relative">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 relative">
                   <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-blue-500/20 rounded-sm blur-xl" />
                   <div className="absolute inset-0 border border-primary/50 rounded-sm" />
                   <div className="absolute -top-1 -left-1 w-2 h-2 sm:w-3 sm:h-3 border-t-2 border-l-2 border-primary" />
@@ -223,10 +223,10 @@ export default function Home() {
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 className="overflow-hidden"
               >
-                <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-wider text-white leading-none">
+                <h1 className="font-heading text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-wider text-white leading-none">
                   MICHAEL
                 </h1>
-                <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 leading-none -mt-0.5 sm:-mt-1">
+                <h1 className="font-heading text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 leading-none -mt-0.5 sm:-mt-1">
                   VICENZINO
                 </h1>
               </motion.div>
@@ -244,15 +244,15 @@ export default function Home() {
               </p>
             </motion.div>
             
-            <div className="mt-4 sm:mt-6 max-w-lg mx-auto lg:mx-0 text-muted-foreground">
-              <p className="leading-relaxed text-sm sm:text-base md:text-lg">
+            <div className="mt-3 sm:mt-6 max-w-lg mx-auto lg:mx-0 text-muted-foreground">
+              <p className="leading-relaxed text-xs sm:text-base md:text-lg">
                 <TypewriterText 
                   text="Blending analytical precision with creative vision." 
                   delay={1200} 
                   speed={25}
                 />
               </p>
-              <p className="leading-relaxed text-sm sm:text-base md:text-lg mt-3 sm:mt-4">
+              <p className="leading-relaxed text-xs sm:text-base md:text-lg mt-2 sm:mt-4">
                 <TypewriterText 
                   text="I leverage AI and advanced analytics to drive strategic decisions, while exploring the intersection of technology and art through both AI-generated and hand-drawn works." 
                   delay={3000} 
@@ -296,7 +296,7 @@ export default function Home() {
                 transition={{ delay: 0.8 + index * 0.1, duration: 0.5 }}
                 whileHover={{ scale: 1.03, borderColor: "rgba(6, 182, 212, 0.5)" }}
                 whileTap={{ scale: 0.97 }}
-                className="group relative bg-card/30 backdrop-blur-sm border border-white/10 p-4 sm:p-5 md:p-6 text-left transition-all hover:bg-card/50 active:bg-card/60 aspect-square flex flex-col justify-between overflow-hidden min-h-[100px] touch-manipulation"
+                className="group relative bg-card/30 backdrop-blur-sm border border-white/10 p-3 sm:p-5 md:p-6 text-left transition-all hover:bg-card/50 active:bg-card/60 flex flex-col justify-between overflow-hidden min-h-[90px] sm:min-h-[120px] md:aspect-square touch-manipulation"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300" />
                 
