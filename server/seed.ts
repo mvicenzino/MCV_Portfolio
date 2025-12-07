@@ -58,7 +58,7 @@ const seedProjects = [
     title: "Chess 3D",
     description: "Built an immersive 3D chess experience with stunning visuals, multiple camera angles, and intelligent gameplay. Features include vs Human and vs Computer modes, chess clock with timer controls, move hints, and smooth 3D board rotation. Play from isometric, top, side, or dramatic Hunter/Runner views.",
     category: "Web Application",
-    imageUrl: "/attached_assets/screenshot-1765060630279.png",
+    imageUrl: "/attached_assets/screenshot-1765109851304.png",
     tags: ["Three.js", "React", "WebGL", "Game Development"],
     url: "https://chess-3D.replit.app",
     order: 7,
