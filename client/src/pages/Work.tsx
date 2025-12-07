@@ -1,10 +1,18 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Project } from "@shared/schema";
 
 export default function Work() {
   const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
   
   const { data: projects, isLoading } = useQuery({
     queryKey: ["projects"],
@@ -18,7 +26,7 @@ export default function Work() {
   const expandedProject = projects?.find(p => p.id === expandedId);
 
   return (
-    <div className="flex flex-col pt-16 sm:pt-20 md:pt-24 flex-1 overflow-y-auto pb-24 md:pb-8" data-scrollable="true">
+    <div className="flex flex-col pt-16 sm:pt-20 md:pt-24 flex-1 overflow-y-auto pb-24 md:pb-8 scroll-smooth" data-scrollable="true">
       <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-8 pb-24">
         <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-6 sm:mb-8 md:mb-12 border-b border-white/10 pb-3 sm:pb-4">
           <span className="font-mono text-primary text-base sm:text-xl">02.</span>
@@ -36,19 +44,19 @@ export default function Work() {
             <span className="font-mono text-muted-foreground">No projects found</span>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 pb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6 md:gap-8 pb-12">
             {projects.map((project, index) => (
               <motion.div 
                 key={project.id}
-                layoutId={`project-${project.id}`}
+                layoutId={isMobile ? undefined : `project-${project.id}`}
                 data-testid={`card-project-${project.id}`}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.3, delay: isMobile ? 0 : index * 0.03 }}
+                whileHover={isMobile ? undefined : { scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setExpandedId(project.id)}
-                className="bg-card/40 backdrop-blur-sm border border-white/10 aspect-video rounded-sm p-4 sm:p-5 md:p-6 hover:border-primary/50 active:border-primary/50 transition-colors group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[160px] sm:min-h-[180px] md:min-h-[200px] touch-manipulation"
+                className="bg-card/40 border border-white/10 rounded-sm p-4 sm:p-5 md:p-6 hover:border-primary/50 active:border-primary/50 transition-colors group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[140px] sm:min-h-[180px] md:min-h-[200px] touch-manipulation active:bg-primary/5"
               >
                 {/* Glitch overlay on hover */}
                 <div className="absolute inset-0 bg-primary/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
@@ -99,7 +107,7 @@ export default function Work() {
       </div>
 
       {/* Expanded Project Modal */}
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {expandedId && expandedProject && (
           <>
             {/* Backdrop */}
@@ -107,17 +115,20 @@ export default function Work() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.2 }}
               onClick={() => setExpandedId(null)}
-              className="fixed inset-0 bg-background/80 backdrop-blur-sm z-[100]"
+              className="fixed inset-0 bg-background/90 backdrop-blur-md z-[100]"
             />
             
             {/* Expanded Card */}
-            <div className="fixed inset-0 z-[101] flex items-end sm:items-center justify-center sm:p-4 md:p-8 pointer-events-none">
+            <div className="fixed inset-0 z-[101] flex items-end sm:items-center justify-center sm:p-4 md:p-8 pointer-events-none overflow-hidden">
               <motion.div
-                layoutId={`project-${expandedId}`}
-                className="bg-card/95 backdrop-blur-xl border-t sm:border border-primary/30 sm:rounded-sm w-full sm:max-w-4xl h-[95vh] sm:h-auto sm:max-h-[85vh] pointer-events-auto relative flex flex-col"
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                layoutId={isMobile ? undefined : `project-${expandedId}`}
+                initial={isMobile ? { opacity: 0, y: 100 } : undefined}
+                animate={isMobile ? { opacity: 1, y: 0 } : undefined}
+                exit={isMobile ? { opacity: 0, y: 100 } : undefined}
+                className="bg-card border-t sm:border border-primary/30 sm:rounded-sm w-full sm:max-w-4xl h-[90vh] sm:h-auto sm:max-h-[85vh] pointer-events-auto relative flex flex-col will-change-transform"
+                transition={{ duration: 0.25, ease: "easeOut" }}
               >
                 {/* Sticky Header with Close Button */}
                 <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-xl border-b border-white/10 sm:border-none px-4 sm:px-6 md:px-8 py-3 sm:py-0 sm:absolute sm:top-4 sm:right-4 sm:p-0 sm:bg-transparent sm:backdrop-blur-none flex items-center justify-between sm:block">
@@ -136,7 +147,7 @@ export default function Work() {
                 </div>
                 
                 {/* Scrollable Content */}
-                <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 pt-2 sm:pt-6">
+                <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 md:p-8 pt-2 sm:pt-6 scroll-smooth touch-pan-y">
 
                 {/* Screenshot or Placeholder */}
                 {expandedProject.title === "Mobile Games" ? (
@@ -223,26 +234,23 @@ export default function Work() {
                 )}
 
                 {/* Content */}
-                <motion.span layoutId={`category-${expandedId}`} className="font-mono text-[10px] sm:text-xs text-primary mb-2 sm:mb-3 block tracking-widest">
+                <span className="font-mono text-[10px] sm:text-xs text-primary mb-2 sm:mb-3 block tracking-widest hidden sm:block">
                   {expandedProject.category.toUpperCase()}
-                </motion.span>
+                </span>
                 
-                <motion.h3 
-                  layoutId={`title-${expandedId}`}
-                  className="font-heading text-xl sm:text-2xl md:text-4xl text-white mb-3 sm:mb-4 pr-10"
-                >
+                <h3 className="font-heading text-xl sm:text-2xl md:text-4xl text-white mb-3 sm:mb-4 pr-2 sm:pr-10">
                   {expandedProject.title}
-                </motion.h3>
+                </h3>
                 
-                <motion.p layoutId={`desc-${expandedId}`} className="text-muted-foreground font-sans text-sm sm:text-base md:text-lg leading-relaxed mb-4 sm:mb-6">
+                <p className="text-muted-foreground font-sans text-sm sm:text-base md:text-lg leading-relaxed mb-4 sm:mb-6">
                   {expandedProject.description}
-                </motion.p>
+                </p>
 
                 {/* Tech Stack */}
                 {expandedProject.tags && expandedProject.tags.length > 0 && (
                   <div className="mb-4 sm:mb-6">
                     <h4 className="font-mono text-[10px] sm:text-xs text-primary/70 mb-2 sm:mb-3 uppercase tracking-widest">Tech Stack</h4>
-                    <motion.div layoutId={`tags-${expandedId}`} className="flex flex-wrap gap-2 sm:gap-3">
+                    <div className="flex flex-wrap gap-2 sm:gap-3">
                       {expandedProject.tags.map((tag, i) => (
                         <span 
                           key={i} 
@@ -251,7 +259,7 @@ export default function Work() {
                           {tag}
                         </span>
                       ))}
-                    </motion.div>
+                    </div>
                   </div>
                 )}
 
