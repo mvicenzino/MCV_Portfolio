@@ -35,8 +35,8 @@ function Router() {
         <Section id="home">
           <Home />
         </Section>
-        <Section id="journey">
-          <Journey />
+        <Section id="services">
+          <Services />
         </Section>
         <Section id="work">
           <Work />
@@ -47,8 +47,8 @@ function Router() {
         <Section id="cv">
           <CV />
         </Section>
-        <Section id="services">
-          <Services />
+        <Section id="journey">
+          <Journey />
         </Section>
         <Section id="contact">
           <Contact />
