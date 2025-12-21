@@ -368,11 +368,11 @@ export default function ServicesDetail() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 + index * 0.1 }}
-                className={`grid-box relative p-5 sm:p-6 flex flex-col ${tier.popular ? 'shadow-[0_0_30px_rgba(6,182,212,0.15)]' : ''}`}
+                className={`grid-box relative p-5 sm:p-6 flex flex-col ${tier.popular ? 'shadow-[0_0_30px_rgba(6,182,212,0.15)] mt-4' : ''}`}
                 data-testid={`pricing-${tier.id}`}
               >
                 {tier.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-background text-[10px] font-mono font-bold px-3 py-1 tracking-widest">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-background text-[10px] font-mono font-bold px-3 py-1 tracking-widest z-10">
                     MOST POPULAR
                   </div>
                 )}
