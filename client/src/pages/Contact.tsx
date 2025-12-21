@@ -203,7 +203,7 @@ export default function Contact() {
                 <Textarea 
                   data-testid="input-message"
                   className="bg-background/50 border-white/10 focus:border-primary min-h-[120px] sm:min-h-[150px] rounded-none resize-none p-3 sm:p-4 text-sm sm:text-base" 
-                  placeholder="Transmitting data..."
+                  placeholder="Add your request description"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   required
