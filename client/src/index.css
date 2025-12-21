@@ -413,3 +413,31 @@ html {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Grid Box Tile Hover Effects */
+.grid-box {
+  border: 1px solid rgba(0, 219, 255, 0.3);
+  background: rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.grid-box:hover {
+  border-color: rgba(0, 219, 255, 1);
+  box-shadow: 0 0 20px rgba(0, 219, 255, 0.25), 
+              inset 0 0 15px rgba(0, 219, 255, 0.1);
+  background: linear-gradient(
+    135deg, 
+    rgba(0, 219, 255, 0.05) 0%, 
+    rgba(0, 0, 0, 0) 100%
+  );
+  transform: translateY(-2px);
+}
+
+.grid-box:hover .icon, 
+.grid-box:hover .box-number {
+  color: #fff;
+  text-shadow: 0 0 8px rgba(0, 219, 255, 0.8);
+}
