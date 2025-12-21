@@ -257,7 +257,7 @@ export default function ServicesDetail() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group bg-card/30 border border-white/10 hover:border-primary/40 transition-all duration-300 overflow-hidden"
+                className="grid-box group"
                 data-testid={`service-detail-${service.id}`}
               >
                 <div className="p-6 sm:p-8 md:p-10">
@@ -324,7 +324,7 @@ export default function ServicesDetail() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.2 + index * 0.1 }}
-                className="bg-card/40 border border-white/10 p-5 sm:p-6 text-center relative"
+                className="grid-box p-5 sm:p-6 text-center relative"
               >
                 <div className="font-mono text-3xl sm:text-4xl text-primary/20 font-bold mb-2">{step.num}</div>
                 <h3 className="font-heading text-lg text-white mb-2">{step.title}</h3>
@@ -368,7 +368,7 @@ export default function ServicesDetail() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 + index * 0.1 }}
-                className={`relative bg-card/40 border ${tier.popular ? 'border-primary shadow-[0_0_30px_rgba(6,182,212,0.15)]' : 'border-white/10'} p-5 sm:p-6 flex flex-col`}
+                className={`grid-box relative p-5 sm:p-6 flex flex-col ${tier.popular ? 'shadow-[0_0_30px_rgba(6,182,212,0.15)]' : ''}`}
                 data-testid={`pricing-${tier.id}`}
               >
                 {tier.popular && (
