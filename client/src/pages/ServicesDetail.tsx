@@ -66,13 +66,13 @@ const services = [
   {
     id: "04",
     title: "Professional Photography",
-    shortDesc: "Elevate your personal and professional brand",
-    fullDesc: "Capture your best self with professional photography services. From corporate headshots to family portraits, I deliver stunning images with expert retouching and color grading. All sessions include print-ready files optimized for marketing materials.",
+    shortDesc: "AI-enhanced imagery for your personal and professional brand",
+    fullDesc: "Transform your existing photos with professional AI retouching and enhancement. I specialize in taking your current images to the next level with expert color grading, retouching, and optimization. For custom photography needs, I partner with expert photographers to deliver stunning results for any type of request.",
     features: [
-      "Professional headshots",
-      "Family & portrait photography",
-      "Product photography",
-      "Photo retouching & enhancement",
+      "AI photo retouching & enhancement",
+      "Headshot optimization",
+      "Color grading & correction",
+      "Expert photographer partnerships",
       "Print-ready file preparation",
       "Promotional materials"
     ],
