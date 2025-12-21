@@ -9,6 +9,7 @@ interface ContactMessage {
   id: number;
   name: string;
   email: string;
+  phone: string | null;
   message: string;
   createdAt: string;
 }
@@ -212,13 +213,27 @@ export default function Admin() {
                       <h3 className="font-heading text-lg text-white" data-testid={`name-${msg.id}`}>
                         {msg.name}
                       </h3>
-                      <a 
-                        href={`mailto:${msg.email}`} 
-                        className="font-mono text-sm text-primary hover:text-primary/80 transition-colors"
-                        data-testid={`email-${msg.id}`}
-                      >
-                        {msg.email}
-                      </a>
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                        <a 
+                          href={`mailto:${msg.email}`} 
+                          className="font-mono text-sm text-primary hover:text-primary/80 transition-colors"
+                          data-testid={`email-${msg.id}`}
+                        >
+                          {msg.email}
+                        </a>
+                        {msg.phone && (
+                          <>
+                            <span className="hidden sm:inline text-white/20">|</span>
+                            <a 
+                              href={`tel:${msg.phone}`} 
+                              className="font-mono text-sm text-white/70 hover:text-primary transition-colors"
+                              data-testid={`phone-${msg.id}`}
+                            >
+                              {msg.phone}
+                            </a>
+                          </>
+                        )}
+                      </div>
                     </div>
                     <div className="font-mono text-xs text-muted-foreground" data-testid={`date-${msg.id}`}>
                       {formatDate(msg.createdAt)}

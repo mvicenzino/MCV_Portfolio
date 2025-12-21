@@ -8,10 +8,11 @@ import { useState } from "react";
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
 
   const contactMutation = useMutation({
-    mutationFn: async (data: { name: string; email: string; message: string }) => {
+    mutationFn: async (data: { name: string; email: string; phone?: string; message: string }) => {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -23,13 +24,14 @@ export default function Contact() {
     onSuccess: () => {
       setName("");
       setEmail("");
+      setPhone("");
       setMessage("");
     },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    contactMutation.mutate({ name, email, message });
+    contactMutation.mutate({ name, email, phone: phone || undefined, message });
   };
 
   return (
@@ -182,6 +184,19 @@ export default function Contact() {
                     required
                   />
                 </div>
+              </div>
+              <div className="space-y-1.5 sm:space-y-2">
+                <label className="text-[10px] sm:text-xs font-mono uppercase text-primary/80">
+                  Phone <span className="text-muted-foreground">(Optional)</span>
+                </label>
+                <Input 
+                  data-testid="input-phone"
+                  className="bg-background/50 border-white/10 focus:border-primary rounded-none h-11 sm:h-12 text-sm sm:text-base" 
+                  placeholder="+1 (555) 000-0000" 
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
               </div>
               <div className="space-y-1.5 sm:space-y-2">
                 <label className="text-[10px] sm:text-xs font-mono uppercase text-primary/80">Message</label>
