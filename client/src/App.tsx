@@ -1,4 +1,4 @@
-import { useLocation } from "wouter";
+import { useLocation, Route, Switch } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -13,6 +13,7 @@ import Art from "@/pages/Art";
 import CV from "@/pages/CV";
 import Journey from "@/pages/Journey";
 import Services from "@/pages/Services";
+import ServicesDetail from "@/pages/ServicesDetail";
 import Contact from "@/pages/Contact";
 
 function Section({ id, children }: { id: string; children: React.ReactNode }) {
@@ -26,9 +27,7 @@ function Section({ id, children }: { id: string; children: React.ReactNode }) {
   );
 }
 
-function Router() {
-  const [location] = useLocation();
-  
+function MainApp() {
   return (
     <Layout>
       <ScrollNavigation>
@@ -55,6 +54,15 @@ function Router() {
         </Section>
       </ScrollNavigation>
     </Layout>
+  );
+}
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/services-detail" component={ServicesDetail} />
+      <Route component={MainApp} />
+    </Switch>
   );
 }
 

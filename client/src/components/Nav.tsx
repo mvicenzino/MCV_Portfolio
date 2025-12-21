@@ -6,7 +6,7 @@ const Nav = () => {
 
   const links = [
     { name: "HOME", href: "/", id: "00" },
-    { name: "SERVICES", href: "/services", id: "01" },
+    { name: "SERVICES", href: "/services-detail", id: "01" },
     { name: "WORK", href: "/work", id: "02" },
     { name: "ART", href: "/art", id: "03" },
     { name: "CV", href: "/cv", id: "04" },

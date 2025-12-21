@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 
 const services = [
   {
@@ -84,14 +85,26 @@ export default function Services() {
           </h1>
         </div>
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-12 max-w-3xl"
+          className="mb-8 sm:mb-12"
         >
-          Combining decades of experience in design, development, and AI strategy to deliver solutions that make an impact. Whether you need a stunning app, a brand refresh, or strategic consulting, I bring creativity and technical expertise to every project.
-        </motion.p>
+          <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl mb-4">
+            Combining decades of experience in design, development, and AI strategy to deliver solutions that make an impact.
+          </p>
+          <Link 
+            href="/services-detail" 
+            className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-mono text-sm transition-colors group"
+            data-testid="link-view-all-services"
+          >
+            <span>View Full Services & Details</span>
+            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </Link>
+        </motion.div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {services.map((service, index) => (
