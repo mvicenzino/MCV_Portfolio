@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
 import ScrollNavigation from "@/components/ScrollNavigation";
+import { ActiveSectionProvider } from "@/context/ActiveSectionContext";
 
 import Home from "@/pages/Home";
 import Work from "@/pages/Work";
@@ -72,8 +73,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <ActiveSectionProvider>
+          <Toaster />
+          <Router />
+        </ActiveSectionProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

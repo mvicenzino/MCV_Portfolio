@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback } from "react";
 import { useLocation } from "wouter";
+import { useActiveSection } from "@/context/ActiveSectionContext";
 
 const sections = [
   { id: "home", path: "/" },
@@ -20,6 +21,36 @@ export default function ScrollNavigation({ children }: ScrollNavigationProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { setActiveSection } = useActiveSection();
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const sectionElements = sections.map(s => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            const sectionId = entry.target.id;
+            setActiveSection(sectionId);
+          }
+        });
+      },
+      {
+        root: container,
+        threshold: 0.5,
+      }
+    );
+
+    sectionElements.forEach((el) => observer.observe(el));
+
+    return () => {
+      sectionElements.forEach((el) => observer.unobserve(el));
+      observer.disconnect();
+    };
+  }, [setActiveSection]);
 
   const smoothScrollTo = useCallback((element: HTMLElement) => {
     isScrollingRef.current = true;

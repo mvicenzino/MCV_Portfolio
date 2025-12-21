@@ -1,20 +1,27 @@
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
+import { useActiveSection } from "@/context/ActiveSectionContext";
 
 const Nav = () => {
   const [location] = useLocation();
+  const { activeSection } = useActiveSection();
 
   const links = [
-    { name: "HOME", href: "/", id: "00", matchPaths: ["/"] },
-    { name: "SERVICES", href: "/services-detail", id: "01", matchPaths: ["/services", "/services-detail"] },
-    { name: "WORK", href: "/work", id: "02", matchPaths: ["/work"] },
-    { name: "ART", href: "/art", id: "03", matchPaths: ["/art"] },
-    { name: "CV", href: "/cv", id: "04", matchPaths: ["/cv"] },
-    { name: "JOURNEY", href: "/journey", id: "05", matchPaths: ["/journey"] },
-    { name: "CONTACT", href: "/contact", id: "06", matchPaths: ["/contact"] },
+    { name: "HOME", href: "/", id: "00", sectionId: "home", matchPaths: ["/"] },
+    { name: "SERVICES", href: "/services", id: "01", sectionId: "services", matchPaths: ["/services", "/services-detail"] },
+    { name: "WORK", href: "/work", id: "02", sectionId: "work", matchPaths: ["/work"] },
+    { name: "ART", href: "/art", id: "03", sectionId: "art", matchPaths: ["/art"] },
+    { name: "CV", href: "/cv", id: "04", sectionId: "cv", matchPaths: ["/cv"] },
+    { name: "JOURNEY", href: "/journey", id: "05", sectionId: "journey", matchPaths: ["/journey"] },
+    { name: "CONTACT", href: "/contact", id: "06", sectionId: "contact", matchPaths: ["/contact"] },
   ];
 
-  const isLinkActive = (matchPaths: string[]) => {
+  const isLinkActive = (sectionId: string, matchPaths: string[]) => {
+    if (location === "/" || location.startsWith("/services") || location.startsWith("/work") || 
+        location.startsWith("/art") || location.startsWith("/cv") || 
+        location.startsWith("/journey") || location.startsWith("/contact")) {
+      return activeSection === sectionId;
+    }
     return matchPaths.some(path => location === path || (path !== "/" && location.startsWith(path)));
   };
 
@@ -26,7 +33,7 @@ const Nav = () => {
       >
         <div className="flex flex-col space-y-6 pointer-events-auto">
           {links.map((link) => {
-            const isActive = isLinkActive(link.matchPaths);
+            const isActive = isLinkActive(link.sectionId, link.matchPaths);
             return (
               <Link key={link.name} href={link.href} className="group flex items-center justify-end space-x-4 cursor-pointer">
                   <div className={`flex flex-col items-end transition-all duration-300 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 group-hover:opacity-50 group-hover:translate-x-2'}`}>
@@ -61,7 +68,7 @@ const Nav = () => {
       >
         <div className="flex justify-around items-center max-w-lg mx-auto py-2">
           {links.map((link) => {
-            const isActive = isLinkActive(link.matchPaths);
+            const isActive = isLinkActive(link.sectionId, link.matchPaths);
             return (
               <Link 
                 key={link.name} 
