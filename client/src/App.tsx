@@ -12,6 +12,7 @@ import Work from "@/pages/Work";
 import Art from "@/pages/Art";
 import CV from "@/pages/CV";
 import Journey from "@/pages/Journey";
+import Services from "@/pages/Services";
 import Contact from "@/pages/Contact";
 
 function Section({ id, children }: { id: string; children: React.ReactNode }) {
@@ -45,6 +46,9 @@ function Router() {
         </Section>
         <Section id="cv">
           <CV />
+        </Section>
+        <Section id="services">
+          <Services />
         </Section>
         <Section id="contact">
           <Contact />
