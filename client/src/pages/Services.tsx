@@ -132,26 +132,48 @@ export default function Services() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-12 sm:mt-16 text-center"
+          className="mt-12 sm:mt-16 bg-card/40 border border-primary/30 p-6 sm:p-8 md:p-10 relative"
         >
-          <p className="text-muted-foreground text-sm sm:text-base mb-6">
-            Have a project in mind? Let's discuss how I can help bring your vision to life.
-          </p>
-          <a
-            href="/contact"
-            data-testid="link-contact-services"
-            className="inline-flex items-center gap-2 font-mono text-sm sm:text-base text-primary border border-primary/50 bg-primary/10 px-6 py-3 rounded-sm hover:bg-primary/20 hover:border-primary transition-all duration-300 group"
-          >
-            <span>Get in Touch</span>
-            <svg 
-              className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" 
-              fill="none" 
-              viewBox="0 0 24 24" 
-              stroke="currentColor"
+          <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary"></div>
+          <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary"></div>
+          <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary"></div>
+          <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary"></div>
+          
+          <div className="text-center max-w-2xl mx-auto">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-primary">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+                <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+              </svg>
+              <h3 className="font-heading text-xl sm:text-2xl md:text-3xl text-white">
+                Schedule a Consultation
+              </h3>
+            </div>
+            
+            <p className="text-muted-foreground text-sm sm:text-base mb-2">
+              Ready to bring your project to life? Let's start with a conversation.
+            </p>
+            <p className="text-muted-foreground text-xs sm:text-sm mb-6">
+              <span className="text-primary/80">Pricing determined based on project scope and requirements.</span>
+            </p>
+            
+            <a
+              href="/contact"
+              data-testid="link-schedule-consult"
+              className="inline-flex items-center gap-2 font-mono text-sm sm:text-base text-background bg-primary px-6 py-3 rounded-sm hover:bg-primary/90 transition-all duration-300 group font-medium"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
+              <span>Request a Consult</span>
+              <svg 
+                className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" 
+                fill="none" 
+                viewBox="0 0 24 24" 
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
         </motion.div>
       </div>
     </div>
