@@ -56,7 +56,7 @@ export default function Work() {
                 whileHover={isMobile ? undefined : { scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setExpandedId(project.id)}
-                className="bg-card/40 border border-white/10 rounded-sm p-4 sm:p-5 md:p-6 hover:border-primary/50 active:border-primary/50 transition-colors group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[140px] sm:min-h-[180px] md:min-h-[200px] touch-manipulation active:bg-primary/5"
+                className="grid-box bg-card/40 rounded-sm p-4 sm:p-5 md:p-6 group cursor-pointer flex flex-col justify-end min-h-[140px] sm:min-h-[180px] md:min-h-[200px] touch-manipulation"
               >
                 {/* Glitch overlay on hover */}
                 <div className="absolute inset-0 bg-primary/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>

@@ -90,7 +90,7 @@ export default function Art() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
                 onClick={() => setExpandedId(artwork.id)}
-                className="bg-card/20 backdrop-blur-md border border-white/5 rounded-sm overflow-hidden hover:border-primary/50 active:border-primary/50 transition-all break-inside-avoid group relative cursor-pointer touch-manipulation"
+                className="grid-box bg-card/20 backdrop-blur-md rounded-sm break-inside-avoid group cursor-pointer touch-manipulation"
               >
                 {artwork.imageUrl ? (
                   <img 
