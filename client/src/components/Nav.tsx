@@ -5,14 +5,18 @@ const Nav = () => {
   const [location] = useLocation();
 
   const links = [
-    { name: "HOME", href: "/", id: "00" },
-    { name: "SERVICES", href: "/services", id: "01" },
-    { name: "WORK", href: "/work", id: "02" },
-    { name: "ART", href: "/art", id: "03" },
-    { name: "CV", href: "/cv", id: "04" },
-    { name: "JOURNEY", href: "/journey", id: "05" },
-    { name: "CONTACT", href: "/contact", id: "06" },
+    { name: "HOME", href: "/", id: "00", matchPaths: ["/"] },
+    { name: "SERVICES", href: "/services-detail", id: "01", matchPaths: ["/services", "/services-detail"] },
+    { name: "WORK", href: "/work", id: "02", matchPaths: ["/work"] },
+    { name: "ART", href: "/art", id: "03", matchPaths: ["/art"] },
+    { name: "CV", href: "/cv", id: "04", matchPaths: ["/cv"] },
+    { name: "JOURNEY", href: "/journey", id: "05", matchPaths: ["/journey"] },
+    { name: "CONTACT", href: "/contact", id: "06", matchPaths: ["/contact"] },
   ];
+
+  const isLinkActive = (matchPaths: string[]) => {
+    return matchPaths.some(path => location === path || (path !== "/" && location.startsWith(path)));
+  };
 
   return (
     <>
@@ -22,7 +26,7 @@ const Nav = () => {
       >
         <div className="flex flex-col space-y-6 pointer-events-auto">
           {links.map((link) => {
-            const isActive = location === link.href;
+            const isActive = isLinkActive(link.matchPaths);
             return (
               <Link key={link.name} href={link.href} className="group flex items-center justify-end space-x-4 cursor-pointer">
                   <div className={`flex flex-col items-end transition-all duration-300 ${isActive ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 group-hover:opacity-50 group-hover:translate-x-2'}`}>
@@ -57,7 +61,7 @@ const Nav = () => {
       >
         <div className="flex justify-around items-center max-w-lg mx-auto py-2">
           {links.map((link) => {
-            const isActive = location === link.href;
+            const isActive = isLinkActive(link.matchPaths);
             return (
               <Link 
                 key={link.name} 
