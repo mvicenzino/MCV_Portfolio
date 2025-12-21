@@ -162,11 +162,11 @@ export default function Contact() {
             <form className="space-y-4 sm:space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="space-y-1.5 sm:space-y-2">
-                  <label className="text-[10px] sm:text-xs font-mono uppercase text-primary/80">Name</label>
+                  <label className="text-[10px] sm:text-xs font-mono uppercase text-primary/80">Full Name</label>
                   <Input 
                     data-testid="input-name"
                     className="bg-background/50 border-white/10 focus:border-primary rounded-none h-11 sm:h-12 text-sm sm:text-base" 
-                    placeholder="ID" 
+                    placeholder="Your full name" 
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -177,7 +177,7 @@ export default function Contact() {
                   <Input 
                     data-testid="input-email"
                     className="bg-background/50 border-white/10 focus:border-primary rounded-none h-11 sm:h-12 text-sm sm:text-base" 
-                    placeholder="@" 
+                    placeholder="your@email.com" 
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
