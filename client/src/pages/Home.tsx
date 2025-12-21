@@ -307,7 +307,7 @@ export default function Home() {
                 transition={{ delay: 0.8 + index * 0.1, duration: 0.5 }}
                 whileHover={{ scale: 1.03, borderColor: "rgba(6, 182, 212, 0.5)" }}
                 whileTap={{ scale: 0.97 }}
-                className="group relative bg-card/30 backdrop-blur-sm border border-white/10 p-3 sm:p-5 md:p-6 text-left transition-all hover:bg-card/50 active:bg-card/60 flex flex-col justify-between overflow-hidden min-h-[90px] sm:min-h-[120px] md:aspect-square touch-manipulation"
+                className="grid-box group relative backdrop-blur-sm p-3 sm:p-5 md:p-6 text-left flex flex-col justify-between min-h-[90px] sm:min-h-[120px] md:aspect-square touch-manipulation"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300" />
                 
