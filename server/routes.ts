@@ -82,6 +82,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/contact-messages", async (req, res) => {
     try {
+      const adminKey = process.env.ADMIN_KEY;
+      
+      if (!adminKey) {
+        res.status(500).json({ error: "Admin access not configured" });
+        return;
+      }
+      
+      const authHeader = req.headers["x-admin-key"];
+      
+      if (authHeader !== adminKey) {
+        res.status(401).json({ error: "Unauthorized" });
+        return;
+      }
+      
       const messages = await storage.getAllContactMessages();
       res.json(messages);
     } catch (error) {

@@ -15,6 +15,7 @@ import Journey from "@/pages/Journey";
 import Services from "@/pages/Services";
 import ServicesDetail from "@/pages/ServicesDetail";
 import Contact from "@/pages/Contact";
+import Admin from "@/pages/Admin";
 
 function Section({ id, children }: { id: string; children: React.ReactNode }) {
   return (
@@ -61,6 +62,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/services-detail" component={ServicesDetail} />
+      <Route path="/admin" component={Admin} />
       <Route component={MainApp} />
     </Switch>
   );
