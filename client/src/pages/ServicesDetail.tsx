@@ -135,6 +135,81 @@ const processSteps = [
   { num: "04", title: "Delivery", desc: "Launch, training, and ongoing support" },
 ];
 
+const pricingTiers = [
+  {
+    id: "tier0",
+    name: "À La Carte",
+    tagline: "For clients who need one or two targeted outcomes",
+    price: "$150",
+    priceNote: "Starting at",
+    includes: [
+      "AI-generated professional headshots",
+      "AI portrait or editorial images",
+      "Photo retouching or restoration",
+      "Logo design or refresh",
+      "Landing page or single-page website",
+      "1:1 AI productivity coaching session",
+      "Strategic advisory (hourly)"
+    ],
+    bestFor: ["Individuals testing the waters", "Specific, well-defined needs", "One-off improvements"],
+    cta: "Choose a Service",
+    popular: false
+  },
+  {
+    id: "tier1",
+    name: "Essentials",
+    tagline: "For individuals or small teams who want fast, high-quality results",
+    price: "$1,500",
+    priceNote: "Starting at",
+    includes: [
+      "Single-page website or landing page",
+      "AI-generated headshots (1–2 images)",
+      "Logo refresh or light brand polish",
+      "AI photo enhancement",
+      "1–2 hours of AI productivity coaching"
+    ],
+    bestFor: ["Personal brands", "Consultants & creators", "Quick launches or refreshes"],
+    cta: "Get Started",
+    popular: false
+  },
+  {
+    id: "tier2",
+    name: "Professional",
+    tagline: "For founders, operators, and teams building something real",
+    price: "$7,500",
+    priceNote: "Starting at",
+    includes: [
+      "Multi-page website",
+      "Brand identity (logo, colors, typography)",
+      "AI-generated headshot set (4–6 images)",
+      "Light product or business strategy",
+      "App MVP or advanced site features",
+      "AI productivity sprint (2–4 sessions)"
+    ],
+    bestFor: ["Founders & startups", "Executives & leaders", "New product or company launches"],
+    cta: "Build It Right",
+    popular: true
+  },
+  {
+    id: "tier3",
+    name: "Executive / AI-First",
+    tagline: "For leaders and teams who want clarity, speed, and unfair leverage",
+    price: "$15,000+",
+    priceNote: "Starting at",
+    includes: [
+      "Strategic consulting & advisory",
+      "Full brand identity system",
+      "Premium website or AI-first app",
+      "AI-powered workflows or agents",
+      "Executive or team AI coaching workshop",
+      "Priority access and rapid iteration"
+    ],
+    bestFor: ["Senior leaders", "Growth-stage companies", "Teams operationalizing AI at scale"],
+    cta: "Design My Advantage",
+    popular: false
+  }
+];
+
 export default function ServicesDetail() {
   return (
     <div className="min-h-screen bg-background">
@@ -268,8 +343,116 @@ export default function ServicesDetail() {
         </div>
       </div>
 
-      {/* CTA Section */}
+      {/* Pricing Section */}
       <div className="py-12 sm:py-16 md:py-20 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-10 sm:mb-12"
+          >
+            <span className="font-mono text-primary text-sm tracking-widest">INVESTMENT</span>
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2 mb-3">
+              Services & Pricing
+            </h2>
+            <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto">
+              Choose the level of support that fits your goals
+            </p>
+          </motion.div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+            {pricingTiers.map((tier, index) => (
+              <motion.div
+                key={tier.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.1 + index * 0.1 }}
+                className={`relative bg-card/40 border ${tier.popular ? 'border-primary shadow-[0_0_30px_rgba(6,182,212,0.15)]' : 'border-white/10'} p-5 sm:p-6 flex flex-col`}
+                data-testid={`pricing-${tier.id}`}
+              >
+                {tier.popular && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-background text-[10px] font-mono font-bold px-3 py-1 tracking-widest">
+                    MOST POPULAR
+                  </div>
+                )}
+                
+                {tier.popular && (
+                  <>
+                    <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary"></div>
+                    <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary"></div>
+                    <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary"></div>
+                    <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary"></div>
+                  </>
+                )}
+                
+                <div className="mb-4">
+                  <h3 className={`font-heading text-lg sm:text-xl ${tier.popular ? 'text-primary' : 'text-white'} mb-1`}>
+                    {tier.name}
+                  </h3>
+                  <p className="text-muted-foreground text-xs sm:text-sm">
+                    {tier.tagline}
+                  </p>
+                </div>
+                
+                <div className="mb-5">
+                  <span className="text-muted-foreground text-xs font-mono">{tier.priceNote}</span>
+                  <div className={`font-heading text-3xl sm:text-4xl font-bold ${tier.popular ? 'text-primary' : 'text-white'}`}>
+                    {tier.price}
+                  </div>
+                </div>
+                
+                <div className="mb-5 flex-1">
+                  <div className="text-[10px] font-mono text-primary/60 tracking-widest mb-2">INCLUDES</div>
+                  <ul className="space-y-2">
+                    {tier.includes.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs sm:text-sm">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary flex-shrink-0 mt-0.5">
+                          <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span className="text-muted-foreground">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <div className="mb-5">
+                  <div className="text-[10px] font-mono text-primary/60 tracking-widest mb-2">BEST FOR</div>
+                  <ul className="space-y-1">
+                    {tier.bestFor.map((item, i) => (
+                      <li key={i} className="text-xs text-white/70">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <Link
+                  href="/contact"
+                  className={`w-full text-center font-mono text-xs sm:text-sm py-3 transition-all duration-300 ${
+                    tier.popular 
+                      ? 'bg-primary text-background hover:bg-primary/90' 
+                      : 'border border-white/20 text-white hover:border-primary hover:text-primary'
+                  }`}
+                  data-testid={`cta-${tier.id}`}
+                >
+                  {tier.cta}
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+          
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+            className="text-center text-muted-foreground text-xs sm:text-sm mt-8 max-w-2xl mx-auto"
+          >
+            All work is AI-accelerated and human-directed. Final pricing varies based on scope, timeline, and complexity.
+          </motion.p>
+        </div>
+      </div>
+
+      {/* CTA Section */}
+      <div className="py-12 sm:py-16 md:py-20 border-t border-white/10 bg-card/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -285,11 +468,8 @@ export default function ServicesDetail() {
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
               Ready to Start Your Project?
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base mb-2 max-w-xl mx-auto">
+            <p className="text-muted-foreground text-sm sm:text-base mb-6 max-w-xl mx-auto">
               Let's discuss how I can help bring your vision to life. Schedule a free consultation to explore possibilities.
-            </p>
-            <p className="text-primary/80 text-xs sm:text-sm mb-8">
-              Pricing determined based on project scope and requirements.
             </p>
             
             <Link
