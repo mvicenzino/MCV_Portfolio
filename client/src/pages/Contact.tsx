@@ -42,18 +42,75 @@ export default function Contact() {
           </h1>
         </div>
 
+        {/* Services CTA Banner */}
+        <div className="mb-8 sm:mb-10 md:mb-12 bg-card/40 border border-primary/30 p-5 sm:p-6 md:p-8 relative">
+          <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary"></div>
+          <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary"></div>
+          <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary"></div>
+          <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary"></div>
+          
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
+            <div className="flex-1">
+              <h2 className="font-heading text-lg sm:text-xl md:text-2xl text-white mb-2">
+                Ready to Transform Your Business?
+              </h2>
+              <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                From AI strategy and product design to brand identity and web development—I help founders, executives, and teams build with clarity and speed.
+              </p>
+            </div>
+            <a 
+              href="/services-detail"
+              className="inline-flex items-center justify-center gap-2 font-mono text-xs sm:text-sm text-background bg-primary px-5 sm:px-6 py-3 hover:bg-primary/90 transition-all duration-300 group whitespace-nowrap"
+              data-testid="link-view-services"
+            >
+              <span>View Services & Pricing</span>
+              <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
         <div className="flex flex-col md:grid md:grid-cols-2 gap-6 sm:gap-8 md:gap-16 items-start pb-12">
           <div>
-            <p className="text-sm sm:text-lg md:text-2xl text-muted-foreground mb-6 sm:mb-8 leading-relaxed font-light">
-              Interested in discussing <span className="text-white">AI</span>, <span className="text-white">Analytics</span>, or <span className="text-white">Art</span>? 
-              <br className="hidden sm:block"/><br className="hidden sm:block"/>
-              <span className="block mt-3 sm:mt-0">I'm always open to new connections and opportunities to collaborate on futuristic projects.</span>
+            <p className="text-sm sm:text-lg md:text-xl text-muted-foreground mb-6 sm:mb-8 leading-relaxed font-light">
+              Whether you need <span className="text-primary">strategic consulting</span>, a <span className="text-primary">new website</span>, <span className="text-primary">AI-powered tools</span>, or simply want to explore what's possible—I'm here to help.
             </p>
+            
+            <div className="mb-6 sm:mb-8">
+              <h3 className="text-[10px] sm:text-xs font-mono text-primary mb-3 uppercase tracking-widest">How I Can Help</h3>
+              <ul className="space-y-2 text-sm sm:text-base text-muted-foreground">
+                <li className="flex items-start gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary flex-shrink-0 mt-0.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span>AI Strategy & Implementation</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary flex-shrink-0 mt-0.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span>Web & App Development</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary flex-shrink-0 mt-0.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span>Brand Identity & Design</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary flex-shrink-0 mt-0.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span>AI-Generated Creative Assets</span>
+                </li>
+              </ul>
+            </div>
             
             <div className="space-y-6 sm:space-y-8">
               <div>
                 <h3 className="text-[10px] sm:text-xs font-mono text-primary mb-1.5 sm:mb-2 uppercase tracking-widest">Direct Line</h3>
-                <a href="mailto:mvicenzino@gmail.com" className="text-sm sm:text-lg md:text-2xl hover:text-primary active:text-primary transition-colors font-heading break-all">
+                <a href="mailto:mvicenzino@gmail.com" className="text-sm sm:text-lg md:text-xl hover:text-primary active:text-primary transition-colors font-heading break-all">
                   mvicenzino@gmail.com
                 </a>
               </div>
