@@ -251,7 +251,7 @@ export default function Home() {
             >
               <div className="h-[1px] w-8 sm:w-12 bg-primary"></div>
               <p className="font-sans text-xs sm:text-sm md:text-base tracking-[0.1em] sm:tracking-[0.15em] text-primary/90 uppercase font-medium">
-                AI & Data Strategy Leader | Artist
+                Bridging the gap between analytical AI strategy and creative vision
               </p>
             </motion.div>
             
