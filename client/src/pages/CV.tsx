@@ -115,33 +115,7 @@ export default function CV() {
 
           {/* Skills Column */}
           <div className="order-1 md:order-2">
-            <h2 className="text-[10px] sm:text-xs font-mono text-primary mb-6 sm:mb-8 uppercase tracking-widest">Skills</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-4 sm:gap-5 md:gap-6">
-              {skills.map((skill, i) => (
-                <motion.div 
-                  key={skill.name}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                >
-                  <div className="flex justify-between items-center mb-1.5 sm:mb-2">
-                    <span className="text-xs sm:text-sm text-white/80">{skill.name}</span>
-                  </div>
-                  <div className="h-1 bg-white/10 rounded-full overflow-hidden">
-                    <motion.div 
-                      className="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full"
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, delay: i * 0.1 + 0.3, ease: "easeOut" }}
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            <h2 className="text-[10px] sm:text-xs font-mono text-primary mb-6 sm:mb-8 mt-10 sm:mt-12 uppercase tracking-widest">Core AI Skills</h2>
+            <h2 className="text-[10px] sm:text-xs font-mono text-primary mb-6 sm:mb-8 uppercase tracking-widest">Core AI Skills</h2>
             <div className="space-y-6">
               {coreAISkills.map((category, i) => (
                 <motion.div 
@@ -163,6 +137,32 @@ export default function CV() {
                         {tool}
                       </span>
                     ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <h2 className="text-[10px] sm:text-xs font-mono text-primary mb-6 sm:mb-8 mt-10 sm:mt-12 uppercase tracking-widest">Core Management Skills</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-4 sm:gap-5 md:gap-6">
+              {skills.map((skill, i) => (
+                <motion.div 
+                  key={skill.name}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.1 }}
+                >
+                  <div className="flex justify-between items-center mb-1.5 sm:mb-2">
+                    <span className="text-xs sm:text-sm text-white/80">{skill.name}</span>
+                  </div>
+                  <div className="h-1 bg-white/10 rounded-full overflow-hidden">
+                    <motion.div 
+                      className="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1, delay: i * 0.1 + 0.3, ease: "easeOut" }}
+                    />
                   </div>
                 </motion.div>
               ))}
