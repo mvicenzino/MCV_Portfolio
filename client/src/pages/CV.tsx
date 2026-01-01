@@ -20,7 +20,7 @@ const coreAISkills = [
   },
   {
     category: "AI Development & Coding",
-    tools: ["Claude Code", "Replit Agent", "Snowflake Cortex", "Antigravity"]
+    tools: ["Claude Code", "Cursor", "Replit Agent", "Snowflake Cortex", "Antigravity"]
   },
   {
     category: "AI Video & Media Generation",
