@@ -13,21 +13,6 @@ const skills = [
   { name: "Agile Methodologies", level: 90 },
 ];
 
-const coreAISkills = [
-  {
-    category: "AI Assistants & LLMs",
-    tools: ["Claude Opus", "Gemini 3 Pro", "OpenAI Suite", "Grok"]
-  },
-  {
-    category: "AI Development & Coding",
-    tools: ["Claude Code", "Cursor", "Replit Agent", "Snowflake Cortex", "Antigravity"]
-  },
-  {
-    category: "AI Video & Media Generation",
-    tools: ["Kling", "Veo"]
-  }
-];
-
 export default function CV() {
   const { data: cvEntries, isLoading } = useQuery({
     queryKey: ["cvEntries"],
@@ -115,34 +100,7 @@ export default function CV() {
 
           {/* Skills Column */}
           <div className="order-1 md:order-2">
-            <h2 className="text-[10px] sm:text-xs font-mono text-primary mb-6 sm:mb-8 uppercase tracking-widest">Core AI Skills</h2>
-            <div className="space-y-6">
-              {coreAISkills.map((category, i) => (
-                <motion.div 
-                  key={category.category}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                  data-testid={`skill-category-${i}`}
-                >
-                  <h3 className="text-xs sm:text-sm text-white/60 mb-3 font-medium">{category.category}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {category.tools.map((tool) => (
-                      <span 
-                        key={tool}
-                        className="px-3 py-1.5 text-xs bg-white/5 border border-white/10 rounded-md text-white/80 hover:border-primary/50 hover:text-primary transition-colors"
-                        data-testid={`skill-tool-${tool.toLowerCase().replace(/\s+/g, '-')}`}
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            <h2 className="text-[10px] sm:text-xs font-mono text-primary mb-6 sm:mb-8 mt-10 sm:mt-12 uppercase tracking-widest">Core Management Skills</h2>
+            <h2 className="text-[10px] sm:text-xs font-mono text-primary mb-6 sm:mb-8 uppercase tracking-widest">Skills</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-4 sm:gap-5 md:gap-6">
               {skills.map((skill, i) => (
                 <motion.div 
