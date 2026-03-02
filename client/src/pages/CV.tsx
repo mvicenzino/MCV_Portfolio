@@ -2,6 +2,17 @@ import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import type { CvEntry } from "@shared/schema";
 
+const certifications = [
+  {
+    id: 1,
+    name: "Anthropic AI Certification",
+    issuer: "Anthropic Courses",
+    date: "March 2026",
+    credentialId: "3t2ya4wgtbwg",
+    verifyUrl: "https://verify.skilljar.com/c/3t2ya4wgtbwg",
+  },
+];
+
 const skills = [
   { name: "AI & Machine Learning", level: 90 },
   { name: "Application Development", level: 88 },
@@ -127,6 +138,51 @@ export default function CV() {
             </div>
           </div>
         </div>
+        {/* Certifications */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-12 sm:mt-16 md:mt-20"
+        >
+          <h2 className="text-[10px] sm:text-xs font-mono text-primary mb-6 sm:mb-8 uppercase tracking-widest border-t border-white/10 pt-8">Certifications</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {certifications.map((cert, i) => (
+              <motion.a
+                key={cert.id}
+                href={cert.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="group block border border-white/10 hover:border-primary/50 p-4 sm:p-5 transition-all duration-300 hover:bg-primary/5"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="mt-0.5 text-primary opacity-60 group-hover:opacity-100 transition-opacity">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-sm sm:text-base font-heading text-white group-hover:text-primary transition-colors leading-tight mb-1">
+                      {cert.name}
+                    </h3>
+                    <p className="text-xs text-white/50 mb-2">{cert.issuer}</p>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono text-primary/70">{cert.date}</span>
+                      <span className="text-white/20">·</span>
+                      <span className="text-[10px] font-mono text-white/30">ID: {cert.credentialId}</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </motion.div>
+
       </div>
     </div>
   );
